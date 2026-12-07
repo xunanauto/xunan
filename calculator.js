@@ -48,7 +48,7 @@ function render() {
   $('#lineBank').textContent = hasRate ? `${fmt(bankFee)} ₽` : '—';
   $('#brokerValue').textContent = `${fmt(brokerFee)} ₽`;
   $('#brokerLabel').textContent = brokerFee ? 'с брокером' : 'без брокера';
-  $('#totalValue').textContent = hasRate ? `${fmt(carRub + bankFee + customsDuty + brokerFee)} ₽` : '—';
+  $('#totalValue').textContent = hasRate && priceCny > 0 ? `${fmt(carRub + bankFee + customsDuty + brokerFee)} ₽` : '—';
 }
 
 [price, rate, brokerToggle].forEach(element => element.addEventListener('input', render));
