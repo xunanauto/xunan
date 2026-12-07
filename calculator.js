@@ -10,7 +10,11 @@ const broker = 50000;
 const duties = { '1.2': 195000, '1.4': 225000, '1.5': 240000, '2': 497000 };
 const id = new URLSearchParams(location.search).get('id');
 const cars = window.XUNAN_CARS || [];
-const car = id !== null ? cars[Number(id)] : null;
+const car = cars.find(item => String(item.id) === id);
+if (id !== null && !car) {
+  $('#calcCarName').textContent = 'Автомобиль недоступен. Введите цену вручную.';
+  price.value = '';
+}
 
 function engineSizeFromCar(value) {
   const match = String(value || '').match(/(\d+(?:[.,]\d+)?)/);
