@@ -1,4 +1,15 @@
-const cars=window.XUNAN_CARS||[],id=Math.max(0,Math.min(cars.length-1,Number(new URLSearchParams(location.search).get('id'))||0)),car=cars[id];
+const cars = window.XUNAN_CARS || [];
+const requestedId = new URLSearchParams(location.search).get('id');
+const car = cars.find(item => String(item.id) === requestedId);
+
+if (!car) {
+  document.querySelector('main').innerHTML = `
+    <h1>Автомобиля сейчас нет в наличии</h1>
+    <p>Посмотрите другие предложения в каталоге.</p>
+    <a class="button" href="catalog.html">Перейти в каталог</a>
+  `;
+} else {
+  const id = car.id;
 const fmt=n=>new Intl.NumberFormat('ru-RU').format(n),$=s=>document.querySelector(s);
 const details={
 0:{engine:'1.4T EA211-DJS, 150 л.с., 250 Н·м',transmission:'7-ступенчатая S tronic, мокрое двойное сцепление',equipment:['Спортивный обвес; матричные LED-фары; автоматическое включение фар','Электроскладывание и подогрев зеркал; панорамный люк; электропривод багажника','Бесключевой доступ и запуск двигателя; камера заднего вида; передние и задние парктроники','Спортивные сиденья из алькантары и кожи; электропривод передних сидений в 12 направлениях','Audi Virtual Cockpit 10,25″; сенсорный экран 10,1″; беспроводной CarPlay; голосовое управление'],safety:['6 подушек безопасности; ESP; контроль давления в шинах','Контроль усталости водителя; предупреждение о фронтальном столкновении; автоматическое экстренное торможение','Камера заднего вида, парктроники спереди и сзади, ISOFIX'],condition:'Белый цвет, передний привод, выпуск 2022-02-08, пробег 30 000 км, 2 ключа. Оригинальная краска и реальный пробег.',description:'Audi Q3 2022 года выпуска. Компактный кроссовер с панорамным люком и матричными LED-фарами. Передние и задние парктроники помогают маневрировать на тесных парковках.'},
@@ -158,4 +169,4 @@ contactDialog.addEventListener("click",event=>{
 callbackDialog.addEventListener("click",event=>{
   if(event.target===callbackDialog)callbackDialog.close();
 });
-
+}
