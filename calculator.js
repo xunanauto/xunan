@@ -53,9 +53,9 @@ function calculateDuty(carRub) {
     return { message: 'Укажите дату выпуска автомобиля.' };
   }
 
-  const cc = engine.valueAsNumber;
-  if (!engine.validity.valid || !Number.isInteger(cc) || cc <= 0) {
-    return { message: 'Введите точный объём двигателя в см³.' };
+   const cc = Number(engine.value);
+  if (!Number.isInteger(cc) || cc <= 0) {
+    return { message: 'Выберите объём двигателя.' };
   }
 
   const euroRate = window.XUNAN_RATE?.eurValue;
@@ -93,7 +93,8 @@ if (car) {
   $('#calcCarName').textContent = car.title;
   price.value = car.priceCNY;
   release.value = car.release ?? '';
-  engine.value = car.engineCc ?? '';
+  const litres = Number(String(car.engine ?? '').replace(' л', '').replace(',', '.'));
+  engine.value = litres > 0 ? String(Math.round(litres * 1000)) : '';
 } else {
   $('#calcCarName').textContent = id === null
     ? 'Ручной расчёт'
