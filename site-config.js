@@ -52,12 +52,15 @@ async function updateCnyRate() {
     if (!response.ok) throw new Error('Rate feed unavailable');
     const data = await response.json();
     const cny = data?.Valute?.CNY;
+    const eur = data?.Valute?.EUR;
     const today = todayCnyDate();
     const publishedDate = String(data?.Date || '').slice(0, 10);
     if (!validCnyDate(publishedDate)) throw new Error('Invalid rate date');
     const usePrevious = publishedDate > today;
     const sourceDate = usePrevious ? String(data?.PreviousDate || '').slice(0, 10) : publishedDate;
     const value = Number(usePrevious ? cny?.Previous : cny?.Value) / Number(cny?.Nominal);
+    const eurValue = Number(usePrevious ? eur?.Previous : eur?.Value)
+  / Number(eur?.Nominal);
     if (!validCnyValue(value) || !validCnyDate(sourceDate) || sourceDate > today) {
       throw new Error('Invalid CNY rate');
     }
@@ -65,7 +68,11 @@ async function updateCnyRate() {
     const saved = readCnyRate();
     if (saved.sourceDate > window.XUNAN_RATE.sourceDate) window.XUNAN_RATE = saved;
     if (sourceDate >= window.XUNAN_RATE.sourceDate) {
-      window.XUNAN_RATE = { value, sourceDate };
+      window.XUNAN_RATE = {
+  value,
+  sourceDate,
+  eurValue: validCnyValue(eurValue) ? eurValue : null
+};
       try {
         localStorage.setItem(cnyStorageKey, JSON.stringify(window.XUNAN_RATE));
       } catch {
