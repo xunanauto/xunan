@@ -1,69 +1,146 @@
 const $ = selector => document.querySelector(selector);
-const fmt = value => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(value);
+const money = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+const rub = amount => `${money.format(amount)} ₽`;
+
 const price = $('#calcPrice');
 const rate = $('#calcRate');
-rate.value = window.XUNAN_RATE.value ?? '';
-const engineSize = $('#calcEngineSize');
-const dutyInput = $('#calcDuty');
-const brokerToggle = $('#brokerToggle');
-const broker = 50000;
-const duties = { '1.2': 195000, '1.4': 225000, '1.5': 240000, '2': 497000 };
+const release = $('#calcRelease');
+const engine = $('#calcEngineCc');
+const broker = $('#brokerToggle');
+
+const dateParts = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Novosibirsk',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit'
+}).formatToParts(new Date());
+
+const part = name => dateParts.find(item => item.type === name).value;
+const today = `${part('year')}-${part('month')}-${part('day')}`;
+release.max = today;
+
+// До 3 лет включительно: предел стоимости в евро, доля стоимости, минимум €/см³.
+const newerRates = [
+  [8500, 0.54, 2.5],
+  [16700, 0.48, 3.5],
+  [42300, 0.48, 5.5],
+  [84500, 0.48, 7.5],
+  [169000, 0.48, 15],
+  [Infinity, 0.48, 20]
+];
+
+// Предел объёма в см³, ставка для машин свыше 3 до 5 лет, ставка свыше 5 лет.
+const usedRates = [
+  [1000, 1.5, 3],
+  [1500, 1.7, 3.2],
+  [1800, 2.5, 3.5],
+  [2300, 2.7, 4.8],
+  [3000, 3, 5],
+  [Infinity, 3.6, 5.7]
+];
+
+function anniversary(date, years) {
+  const [year, month, day] = date.split('-').map(Number);
+  const targetYear = year + years;
+  const lastDay = new Date(Date.UTC(targetYear, month, 0)).getUTCDate();
+  const targetDay = String(Math.min(day, lastDay)).padStart(2, '0');
+
+  return `${targetYear}-${String(month).padStart(2, '0')}-${targetDay}`;
+}
+
+function calculateDuty(carRub) {
+  if (!release.value || !release.validity.valid) {
+    return { message: 'Укажите дату выпуска автомобиля.' };
+  }
+
+  const cc = engine.valueAsNumber;
+  if (!engine.validity.valid || !Number.isInteger(cc) || cc <= 0) {
+    return { message: 'Введите точный объём двигателя в см³.' };
+  }
+
+  const euroRate = window.XUNAN_RATE?.eurValue;
+  if (!Number.isFinite(euroRate) || euroRate <= 0) {
+    return { message: 'Курс для расчёта пошлины пока недоступен.' };
+  }
+
+  if (today <= anniversary(release.value, 3)) {
+    if (!(carRub > 0)) {
+      return { message: 'Укажите цену автомобиля и курс юаня.' };
+    }
+
+    const valueEur = carRub / euroRate;
+    const [, share, minimumPerCc] = newerRates.find(([limit]) => valueEur <= limit);
+
+    return {
+      amount: Math.max(valueEur * share, cc * minimumPerCc) * euroRate,
+      message: 'До 3 лет включительно. Пошлина предварительно рассчитана по указанной цене.'
+    };
+  }
+
+  const [, middleRate, olderRate] = usedRates.find(([limit]) => cc <= limit);
+  const overFive = today > anniversary(release.value, 5);
+
+  return {
+    amount: cc * (overFive ? olderRate : middleRate) * euroRate,
+    message: overFive ? 'Возраст старше 5 лет.' : 'Возраст свыше 3 до 5 лет включительно.'
+  };
+}
+
 const id = new URLSearchParams(location.search).get('id');
-const cars = window.XUNAN_CARS || [];
-const car = cars.find(item => String(item.id) === id);
-if (id !== null && !car) {
-  $('#calcCarName').textContent = 'Автомобиль недоступен. Введите цену вручную.';
-  price.value = '';
-}
-
-function engineSizeFromCar(value) {
-  const match = String(value || '').match(/(\d+(?:[.,]\d+)?)/);
-  if (!match) return '1.4';
-  const size = Number(match[1].replace(',', '.'));
-  return duties[String(size)] !== undefined ? String(size) : (size === 2 ? '2' : '1.4');
-}
-
-function applyDutyForEngine() {
-  dutyInput.textContent = fmt(duties[engineSize.value] ?? duties['1.4']);
-  render();
-}
+const car = (window.XUNAN_CARS || []).find(item => String(item.id) === id);
 
 if (car) {
   $('#calcCarName').textContent = car.title;
   price.value = car.priceCNY;
-  engineSize.value = engineSizeFromCar(car.engine);
+  release.value = car.release ?? '';
+  engine.value = car.engineCc ?? '';
+} else {
+  $('#calcCarName').textContent = id === null
+    ? 'Ручной расчёт'
+    : 'Автомобиля сейчас нет в наличии. Введите данные вручную.';
 }
-dutyInput.textContent = fmt(duties[engineSize.value] ?? duties['1.4']);
+
+rate.value = window.XUNAN_RATE?.value ?? '';
 
 function render() {
-  const priceCny = Math.max(0, Number(price.value) || 0);
-  const cnyRate = Number(rate.value);
-  const hasRate = Number.isFinite(cnyRate) && cnyRate > 0;
-  const customsDuty = duties[engineSize.value] ?? duties['1.4'];
-  const brokerFee = brokerToggle.checked ? broker : 0;
-  const carRub = priceCny * cnyRate;
+  const priceCny = price.valueAsNumber;
+  const yuanRate = rate.valueAsNumber;
+  const hasPrice = price.validity.valid && rate.validity.valid
+    && priceCny > 0 && yuanRate > 0;
+  const carRub = hasPrice ? priceCny * yuanRate : 0;
   const bankFee = carRub * 0.02;
+  const brokerFee = broker.checked ? 50000 : 0;
+  const duty = calculateDuty(carRub);
+  const hasDuty = Number.isFinite(duty.amount);
 
-  $('#lineCar').textContent = hasRate ? `${fmt(carRub)} ₽` : '—';
-  $('#lineBank').textContent = hasRate ? `${fmt(bankFee)} ₽` : '—';
-  $('#brokerValue').textContent = `${fmt(brokerFee)} ₽`;
-  $('#brokerLabel').textContent = brokerFee ? 'с брокером' : 'без брокера';
-  $('#totalValue').textContent = hasRate && priceCny > 0 ? `${fmt(carRub + bankFee + customsDuty + brokerFee)} ₽` : '—';
+  $('#lineCar').textContent = hasPrice ? rub(carRub) : '—';
+  $('#lineBank').textContent = hasPrice ? rub(bankFee) : '—';
+  $('#calcDuty').textContent = hasDuty ? rub(duty.amount) : '—';
+  $('#calcDutyStatus').textContent = duty.message;
+  $('#brokerValue').textContent = rub(brokerFee);
+  $('#brokerLabel').textContent = broker.checked ? 'с брокером' : 'без брокера';
+
+  $('#totalValue').textContent = hasPrice && hasDuty
+    ? rub(carRub + bankFee + duty.amount + brokerFee)
+    : '—';
 }
 
-[price, rate, brokerToggle].forEach(element => element.addEventListener('input', render));
-engineSize.addEventListener('change', applyDutyForEngine);
-window.XUNAN_RATE_READY.then(result => {
-  if (!rate.dataset.manual) rate.value = result.value ?? '';
-  render();
+rate.addEventListener('input', () => {
+  rate.dataset.manual = '1';
 });
+
+[price, rate, release, engine, broker].forEach(field => {
+  field.addEventListener('input', render);
+});
+
 window.addEventListener('xunan-rate-updated', event => {
   if (!rate.dataset.manual) {
     rate.value = event.detail.value ?? '';
-    render();
   }
+  render();
 });
-rate.addEventListener('input', () => { rate.dataset.manual = '1'; });
-render();
+
 const menu = $('.menu-toggle');
-if (menu) menu.onclick = () => document.querySelector('.topbar nav').classList.toggle('open');
+if (menu) menu.onclick = () => $('.topbar nav').classList.toggle('open');
+
+render();
