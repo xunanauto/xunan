@@ -50,7 +50,7 @@ function anniversary(date, years) {
 
 function calculateDuty(carRub) {
   if (!release.value || !release.validity.valid) {
-    return { message: 'Укажите дату выпуска автомобиля.' };
+    return { message: '' };
   }
 
    const cc = Number(engine.value);
