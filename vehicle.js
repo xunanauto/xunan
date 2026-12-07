@@ -141,10 +141,8 @@ lightbox.onclick=e=>{
 };
 
 
-window.addEventListener("xunan-rate-updated",event=>{
-  const currentId=new URLSearchParams(location.search).get("id");
-  const currentCar=window.XUNAN_CARS[Number(currentId)];
-  if(currentCar)document.querySelector("#carRub").textContent=formatCnyRubPrice(currentCar.priceCNY, event.detail.value, '*');
+window.addEventListener('xunan-rate-updated', event => {
+  $('#carRub').textContent = formatCnyRubPrice(car.priceCNY, event.detail.value, '*');
 });
 
 const contactDialog=document.querySelector("#contactDialog");
