@@ -1177,7 +1177,10 @@ body {font-size:18px;line-height:1.6}
 
 /* Keep CNY prices aligned even when vehicle descriptions wrap */
 
-.car-grid .car-price, .featured-grid .car-price {margin-top:auto;padding-top:7px}
+.car-grid .car-price, .featured-grid .car-price {
+  margin-top: 12px;
+  padding-top: 0;
+}
 
 .car-grid .car-content .button, .featured-grid .car-content .button {margin-top:9px}
 
@@ -2174,4 +2177,8 @@ footer .footer-requisites,
 footer .footer-requisites a,
 footer .footer-requisites a[x-apple-data-detectors] {
   text-decoration: none !important;
+}
+
+.car-grid .car-card, .featured-grid .car-card {
+  min-height: 0;
 }
