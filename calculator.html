@@ -52,13 +52,19 @@
 }
 </style><link rel="stylesheet" href="heading-sizes.css?v=1"></head><body>
 <header class="topbar"><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.webp" fetchpriority="high" alt="XUNAN Automobile Trade"></a><button class="menu-toggle" aria-label="Открыть меню">☰</button><nav><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="order.html">Машина на заказ</a><a href="calculator.html">Расчёт</a><a href="index.html#about">О компании</a><a href="index.html#contacts">Контакты</a></nav><a class="button button-light" href="order.html">Оставить заявку</a></header><div class="currency-bar" hidden>Юань ЦБ РФ (CNY/RUB): <b id="cnyRate"></b> <span id="cnyRateDate"></span></div>
-<main class="section-wrap catalog-page"><div class="crumb"><a href="index.html">Главная</a>　/　<a href="catalog.html">Каталог</a>　/　Расчёт стоимости</div><div class="section-heading"><div><p class="eyebrow red">ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ</p><h2>Из чего складывается стоимость</h2><p class="muted">Укажите цену автомобиля и курс, чтобы получить предварительный расчёт.</p></div></div><div class="cost-layout"><article class="cost-car"><div class="car-placeholder">Расчёт</div><b id="calcCarName">Автомобиль из каталога</b><hr><label class="calc-field">Цена автомобиля, ¥<input id="calcPrice" type="number" value="106500" min="0"></label><label class="calc-field">Курс, ₽ за ¥<input id="calcRate" type="number" step="0.0001" min="0"></label>
-<label class="calc-field">Объём двигателя
-<select id="calcEngineSize">
-<option value="1.2">1,2 л</option>
-<option value="1.4" selected>1,4 л</option>
-<option value="1.5">1,5 л</option>
-<option value="2">2,0 л</option>
+<main class="section-wrap catalog-page"><div class="crumb"><a href="index.html">Главная</a>　/　<a href="catalog.html">Каталог</a>　/　Расчёт стоимости</div><div class="section-heading"><div><p class="eyebrow red">ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ</p><h2>Из чего складывается стоимость</h2><p class="muted">Укажите цену автомобиля и курс, чтобы получить предварительный расчёт.</p></div></div><div class="cost-layout"><article class="cost-car"><div class="car-placeholder">Расчёт</div><b id="calcCarName">Автомобиль из каталога</b><hr><label class="calc-field">Цена автомобиля, ¥<input id="calcPrice" type="number" min="0"></label><label class="calc-field">Курс, ₽ за ¥<input id="calcRate" type="number" step="0.0001" min="0"></label>
+<label class="calc-field">Дата выпуска
+  <input id="calcRelease" type="date">
+</label>
+<label class="calc-field">Точный объём двигателя, см³
+  <input id="calcEngineCc" type="number" min="1" step="1" placeholder="Например, 1395">
+</label>
+<p id="calcDutyStatus" class="fineprint" aria-live="polite"></p>
 </select></label></article><article class="cost-breakdown"><h3>Разбивка расчёта</h3><div class="cost-row"><span>Автомобиль</span><b id="lineCar">—</b></div><div class="cost-row"><span>Банковская комиссия <small>2% от стоимости автомобиля</small></span><b id="lineBank">—</b></div><div class="cost-row cost-row-duty"><span>Таможенная пошлина <small>Зависит от объёма двигателя</small></span><b class="calc-duty-value"><span id="calcDuty">225 000</span> ₽</b></div><div class="broker-row"><span>Услуги брокера <small>опционально</small></span><label class="switch"><input id="brokerToggle" type="checkbox" checked><span></span></label><b id="brokerValue">50 000 ₽</b></div><div class="total"><span>Итого <small id="brokerLabel">с брокером</small></span><b id="totalValue">—</b></div><div class="notice customs-notice">Таможенное оформление покупатель проходит самостоятельно. По запросу порекомендуем брокера-партнёра. Итоговая стоимость уточняется до покупки.</div><p class="fineprint">Курс ЦБ РФ — ориентир для пересчёта. Оплата проводится через ВТБ; фактическая сумма рассчитывается по курсу ВТБ на день перевода.</p></article></div></main>
 <footer id="contacts"><div class="footer-main"><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.webp" alt="XUNAN Automobile Trade"></a><div class="footer-contact"><b>Контакты</b><div class="footer-phones"><span>Телефон:</span><a href="tel:+79830096666">+7 983 009-66-66</a><a href="tel:+79538740033">+7 953 874-00-33</a></div><span><a href="https://t.me/xunanautotrade" target="_blank" rel="noreferrer">Telegram</a> · <a href="https://max.ru/join/DEZvsnxLBWOvJJHh7o0DL7q_ZMvHXa1GD6vDbuG4IHg" target="_blank" rel="noreferrer">MAX</a></span><span>Адрес: Новосибирск, горский микрорайон, 1/1</span></div><div class="footer-nav"><b>Разделы сайта</b><a href="index.html">Главная</a><a href="catalog.html">Каталог автомобилей</a><a href="order.html">Машина на заказ</a><a href="calculator.html">Расчёт стоимости</a><a href="index.html#about">О компании</a><a href="index.html#contacts">Контакты</a></div></div><div class="privacy-footer-link"><a href="privacy.html">Политика обработки персональных данных</a></div></footer>
-<script src="cars-data.js"></script><script src="site-config.js?v=cny-date-2"></script><script src="calculator.js?v=cny-date-1"></script><script src="back-to-top.js?v=5" defer></script></body></html>
+<script src="cars-data.js"></script>
+<script src="site-config.js?v=customs-eur-1"></script>
+<script src="calculator.js?v=duty-age-2"></script>
+<script src="back-to-top.js?v=5" defer></script>
+</body>
+</html>
