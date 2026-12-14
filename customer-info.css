@@ -14,3 +14,8 @@
 }
 @media(prefers-reduced-motion:reduce){.quick-contact article{transition:none}.quick-contact article:hover{transform:none}}
 .customer-page{padding-block:26px}.customer-faq{border-bottom:1px solid #ddd;padding:12px 0}.customer-faq summary{font-weight:700;cursor:pointer}.customer-faq p,.process-more{margin-top:12px}.hero-copy h2{font-size:clamp(28px,4vw,56px);line-height:1.04;margin:0 0 10px}.quick-contact summary:focus-visible{outline:2px solid #111;outline-offset:3px}
+
+.quick-contact .contact-channel{display:flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #e4e6e9;border-radius:8px;color:#831010;background:#fff;font-weight:700;text-decoration:none}
+.quick-contact .contact-channel:focus-visible{outline:2px solid #111;outline-offset:2px}
+@media(hover:hover){.quick-contact .contact-channel{transition:background-color .2s ease,border-color .2s ease}.quick-contact .contact-channel:hover{background:#fff3f3;border-color:#edc6c8}}
+@media(prefers-reduced-motion:reduce){.quick-contact .contact-channel{transition:none}}
