@@ -259,3 +259,14 @@
 .xunan-intro .actions .intro-button{background:#b80d19;color:#fff;border:1px solid #b80d19;border-radius:8px;box-shadow:none;transition:background-color .2s ease,border-color .2s ease,box-shadow .25s ease,transform .2s ease}
 @media(hover:hover){.xunan-intro .actions .intro-button:hover{background:#d51927;border-color:#d51927;color:#fff;box-shadow:0 0 15px #d5192755;transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.xunan-intro .actions .intro-button{transition:none}.xunan-intro .actions .intro-button:hover{transform:none}}
+
+/* Light and shadow follow the visible silhouette of each emblem. */
+.xunan-intro .brand-mark svg,
+.xunan-intro .brand-mark--chinese svg,
+.xunan-intro .brand-mark--korean svg{
+ filter:drop-shadow(0 -0.65px 0 #f6f9fc)
+        drop-shadow(0 1px 0 #505a6680)
+        drop-shadow(0 1.5px 1.2px #20283026);
+}
+.xunan-intro .brand-mark--chinese,
+.xunan-intro .brand-mark--korean{mix-blend-mode:normal}
