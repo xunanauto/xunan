@@ -63,9 +63,9 @@
 .xunan-intro .car--rear{--size:43%;--position:54%;--ground:22%}}
 @media(prefers-reduced-motion:reduce){.xunan-intro .car{animation:none}}
 @media(max-width:780px){.xunan-intro .scene{position:relative;margin-inline:calc(-1 * var(--gutter));margin-bottom:23px}}
-.xunan-intro{background:#f8f8f9;min-height:clamp(530px,42vw,780px)}
+.xunan-intro{background:#fff;min-height:clamp(530px,42vw,780px)}
 .xunan-intro .copy{width:45%}
-.xunan-intro .shape{inset:0 0 0 30%;clip-path:polygon(29% 0,100% 0,100% 100%,0 100%);background:linear-gradient(180deg,#b9090d 0%,#b9090d 72%,#f8f8f9 100%)}
+.xunan-intro .shape{inset:0 0 0 30%;clip-path:polygon(29% 0,100% 0,100% 100%,0 100%);background:linear-gradient(180deg,#b9090d 0%,#b9090d 72%,#fff 100%)}
 .xunan-intro .scene{width:58%;bottom:8%;aspect-ratio:1.75}
 .xunan-intro .car--front{--size:68%;--position:-1%;--ground:2%}
 .xunan-intro .car--middle{--size:50%;--position:34%;--ground:12%}
@@ -189,7 +189,7 @@
 .xunan-intro .brand-marquee::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff,transparent 8%,transparent 92%,#fff)}
 .xunan-intro .brand-track{display:flex;width:max-content;animation:xunan-intro-brand-scroll 26s linear infinite}
 .xunan-intro .brand-row{display:flex;flex:none;gap:12px;padding:7px 6px;align-items:center}
-.xunan-intro .brand-mark{display:grid;place-items:center;flex:none;width:52px;height:40px;color:#303136}
+.xunan-intro .brand-mark{display:grid;place-items:center;flex:none;width:52px;height:40px;color:#303136;background:transparent;border-radius:0}
 .xunan-intro .brand-mark svg{display:block;width:34px;height:34px}
 @keyframes xunan-intro-brand-scroll{from{transform:translateX(-20%)}to{transform:translateX(0)}}
 @media(max-width:780px){.xunan-intro .brand-marquee{margin-bottom:16px}
@@ -240,22 +240,15 @@
 }
 .xunan-intro.reset .map-country{animation:none}
 @media(prefers-reduced-motion:reduce){.xunan-intro .map-country{animation:none;fill-opacity:.18;stroke-opacity:.55}}
-.xunan-intro::before{
- content:"";
- position:absolute;
- inset:0 40% 0 0;
- pointer-events:none;
- background:radial-gradient(circle,#262b391b .8px,transparent 1.2px) 0 0 / 19px 19px;
- mask-image:radial-gradient(ellipse at 30% 37%,#000 0%,#0009 48%,transparent 86%);
-}
-@media(max-width:780px){.xunan-intro::before{inset:0 0 30%;opacity:.72}}
+
+
 .xunan-intro{color:#131315;font:16px/1.5 Arial,sans-serif}.xunan-intro,.xunan-intro *,.xunan-intro *::before,.xunan-intro *::after{box-sizing:border-box}.xunan-intro .intro-button{text-decoration:none}.xunan-intro .intro-button:focus-visible,.xunan-intro .replay:focus-visible{outline:2px solid #477ee2;outline-offset:3px}
 
 .xunan-intro .hero-map-panel .hero-map,
-.xunan-intro .hero-map-context{translate:-34px 18px}
+.xunan-intro .hero-map-context{translate:-44px 25px}
 .xunan-intro .brand-mark--chinese,
 .xunan-intro .brand-mark--korean{mix-blend-mode:multiply}
 @media(max-width:780px){
  .xunan-intro .hero-map-panel .hero-map,
- .xunan-intro .hero-map-context{translate:-14px 9px}
+ .xunan-intro .hero-map-context{translate:-19px 13px}
 }
