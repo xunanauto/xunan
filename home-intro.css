@@ -255,3 +255,7 @@
 }
 
 @media(prefers-reduced-motion:reduce){.xunan-intro .actions .intro-button:hover{transform:none}}
+
+.xunan-intro .actions .intro-button{background:#b80d19;color:#fff;border:1px solid #b80d19;border-radius:8px;box-shadow:none;transition:background-color .2s ease,border-color .2s ease,box-shadow .25s ease,transform .2s ease}
+@media(hover:hover){.xunan-intro .actions .intro-button:hover{background:#d51927;border-color:#d51927;color:#fff;box-shadow:0 0 15px #d5192755;transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.xunan-intro .actions .intro-button{transition:none}.xunan-intro .actions .intro-button:hover{transform:none}}
