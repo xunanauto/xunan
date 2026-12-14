@@ -250,3 +250,12 @@
 }
 @media(max-width:780px){.xunan-intro::before{inset:0 0 30%;opacity:.72}}
 .xunan-intro{color:#131315;font:16px/1.5 Arial,sans-serif}.xunan-intro,.xunan-intro *,.xunan-intro *::before,.xunan-intro *::after{box-sizing:border-box}.xunan-intro .intro-button{text-decoration:none}.xunan-intro .intro-button:focus-visible,.xunan-intro .replay:focus-visible{outline:2px solid #477ee2;outline-offset:3px}
+
+.xunan-intro .hero-map-panel .hero-map,
+.xunan-intro .hero-map-context{translate:-14px 12px}
+.xunan-intro .brand-mark--chinese,
+.xunan-intro .brand-mark--korean{mix-blend-mode:multiply}
+@media(max-width:780px){
+ .xunan-intro .hero-map-panel .hero-map,
+ .xunan-intro .hero-map-context{translate:-7px 6px}
+}
