@@ -10,6 +10,26 @@ if (!car) {
   `;
 } else {
   const id = car.id;
+  const vehicleUrl = new URL("vehicle.html", location.href);
+  vehicleUrl.searchParams.set("id", String(id));
+  document.title = car.title + " — XUNAN";
+  const canonical = document.createElement("link");
+  canonical.rel = "canonical";
+  canonical.href = vehicleUrl.href;
+  document.head.append(canonical);
+  const product = document.createElement("script");
+  product.type = "application/ld+json";
+  product.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": ["Product", "Car"],
+    name: car.title,
+    url: vehicleUrl.href,
+    image: new URL("assets/cars/" + id + "/cover-640.webp", vehicleUrl).href,
+    brand: { "@type": "Brand", name: car.make },
+    description: [car.trim, car.condition].filter(Boolean).join(". "),
+    mileageFromOdometer: { "@type": "QuantitativeValue", value: car.mileage, unitCode: "KMT" }
+  });
+  document.head.append(product);
 const fmt=n=>new Intl.NumberFormat('ru-RU').format(n),$=s=>document.querySelector(s);
 const details={
 0:{engine:'1.4T EA211-DJS, 150 л.с., 250 Н·м',transmission:'7-ступенчатая S tronic, мокрое двойное сцепление',equipment:['Спортивный обвес; матричные LED-фары; автоматическое включение фар','Электроскладывание и подогрев зеркал; панорамный люк; электропривод багажника','Бесключевой доступ и запуск двигателя; камера заднего вида; передние и задние парктроники','Спортивные сиденья из алькантары и кожи; электропривод передних сидений в 12 направлениях','Audi Virtual Cockpit 10,25″; сенсорный экран 10,1″; беспроводной CarPlay; голосовое управление'],safety:['6 подушек безопасности; ESP; контроль давления в шинах','Контроль усталости водителя; предупреждение о фронтальном столкновении; автоматическое экстренное торможение','Камера заднего вида, парктроники спереди и сзади, ISOFIX'],condition:'Белый цвет, передний привод, выпуск 2022-02-08, пробег 30 000 км, 2 ключа. Оригинальная краска и реальный пробег.',description:'Audi Q3 2022 года выпуска. Компактный кроссовер с панорамным люком и матричными LED-фарами. Передние и задние парктроники помогают маневрировать на тесных парковках.'},
