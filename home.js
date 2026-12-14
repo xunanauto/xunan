@@ -1,9 +1,3 @@
-const intro = document.querySelector('.xunan-intro');
-intro?.querySelector('.replay')?.addEventListener('click', () => {
-  intro.classList.add('reset');
-  void intro.offsetWidth;
-  intro.classList.remove('reset');
-});
 const fmt=n=>new Intl.NumberFormat('ru-RU').format(n),featured=document.querySelector('#featuredCars');
 function addPhotoFallbacks(){document.querySelectorAll('.car-image img').forEach(img=>img.onerror=()=>{img.remove();const link=img.parentElement;link.classList.add('no-photo');link.textContent='Ожидается загрузка фото…'});}
 const mobileHomepage = matchMedia('(max-width: 700px)');

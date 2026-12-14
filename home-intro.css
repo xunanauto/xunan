@@ -197,14 +197,14 @@
 .xunan-intro .brand-mark svg{width:29px;height:29px}}
 @media(prefers-reduced-motion:reduce){.xunan-intro .brand-track{animation:none}}
 .xunan-intro .brand-marquee{
- position:absolute;z-index:1;top:52px;left:0;width:51%;margin:0;border-radius:0;
- clip-path:polygon(0 0,94.3% 0,90.4% 100%,0 100%);
+ position:absolute;z-index:1;top:62px;left:0;width:51%;margin:0;border-radius:0;
+ clip-path:polygon(0 0,93.5% 0,89.6% 100%,0 100%);
 }
 .xunan-intro .brand-marquee::after{display:none}
 .xunan-intro .brand-track{animation-duration:20s}
 .xunan-intro .brand-row{gap:20px;padding:7px 10px}
-@media(min-width:781px){.xunan-intro .copy{transform:translateY(-4px)}}
-@media(max-width:780px){.xunan-intro{padding-top:125px}
+@media(min-width:781px){.xunan-intro .copy{transform:translateY(6px)}}
+@media(max-width:780px){.xunan-intro{padding-top:135px}
 .xunan-intro .brand-marquee{width:100%;clip-path:none}
 .xunan-intro .brand-row{gap:13px;padding:5px 6.5px}}
 .xunan-intro .brand-mark--chinese svg{filter:grayscale(1);width:40px;height:40px}
