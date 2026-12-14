@@ -26,7 +26,13 @@
     button.title = 'Наверх';
     button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
     document.body.appendChild(button);
+    const contact = document.querySelector('.quick-contact');
     const update = () => {
+      if (contact) {
+        const visible = window.scrollY >= 100;
+        contact.classList.toggle('is-visible', visible);
+        if (!visible) contact.open = false;
+      }
       const root = document.scrollingElement || document.documentElement;
       const atBottom = root.scrollTop > 0 && root.scrollTop + root.clientHeight >= root.scrollHeight - 2;
       const logo = document.querySelector('footer .brand-logo');
