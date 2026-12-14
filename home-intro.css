@@ -189,7 +189,7 @@
 .xunan-intro .brand-marquee::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff,transparent 8%,transparent 92%,#fff)}
 .xunan-intro .brand-track{display:flex;width:max-content;animation:xunan-intro-brand-scroll 26s linear infinite}
 .xunan-intro .brand-row{display:flex;flex:none;gap:12px;padding:7px 6px;align-items:center}
-.xunan-intro .brand-mark{display:grid;place-items:center;flex:none;width:52px;height:40px;color:#303136;background:transparent;border-radius:0}
+.xunan-intro .brand-mark{display:grid;place-items:center;flex:none;width:52px;height:40px;color:#89939f;background:transparent;border-radius:0}
 .xunan-intro .brand-mark svg{display:block;width:34px;height:34px}
 @keyframes xunan-intro-brand-scroll{from{transform:translateX(-20%)}to{transform:translateX(0)}}
 @media(max-width:780px){.xunan-intro .brand-marquee{margin-bottom:16px}
@@ -207,7 +207,7 @@
 @media(max-width:780px){.xunan-intro{padding-top:135px}
 .xunan-intro .brand-marquee{width:100%;clip-path:none}
 .xunan-intro .brand-row{gap:13px;padding:5px 6.5px}}
-.xunan-intro .brand-mark--chinese svg{filter:grayscale(1);width:40px;height:40px}
+.xunan-intro .brand-mark--chinese svg{filter:none;width:40px;height:40px}
 .xunan-intro .brand-mark--korean svg{width:39px;height:39px;filter:grayscale(1)}
 .xunan-intro .actions .intro-button{
  background:#e8ebee;color:#20262c;border:1px solid #c8ced5;
