@@ -1,29 +1,8 @@
-const slides=[...document.querySelectorAll('.hero-slide')],dots=[...document.querySelectorAll('.slide-dots button')],counter=document.querySelector('.slide-counter');
-let current=0;
-function showSlide(i){current=(i+slides.length)%slides.length;
-  if (!matchMedia('(max-width: 700px)').matches) {
-    const photo = slides[current].querySelector('img[data-src]');
-    if (photo) {
-      photo.srcset = photo.dataset.srcset;
-      photo.removeAttribute('data-srcset');
-      photo.src = photo.dataset.src;
-      photo.removeAttribute('data-src');
-    }
-  }
-  slides.forEach((s,n)=>s.classList.toggle('active',n===current));dots.forEach((d,n)=>d.classList.toggle('active',n===current));counter.textContent='0'+(current+1)+' / 03'}
-document.querySelector('.slide-arrow.prev').onclick=()=>showSlide(current-1);
-document.querySelector('.slide-arrow.next').onclick=()=>showSlide(current+1);
-dots.forEach((d,n)=>d.onclick=()=>showSlide(n));
-let timer=setInterval(()=>showSlide(current+1),6000);
-document.querySelector('.hero').addEventListener('mouseenter',()=>clearInterval(timer));
-document.querySelector('.hero').addEventListener('mouseleave',()=>{clearInterval(timer);timer=setInterval(()=>showSlide(current+1),6000)});
-document.querySelectorAll('.hero-slide').forEach((slide,index)=>{
-  const slot=slide.querySelector('.hero-image-slot');
-  if(!slot || slot.querySelector('img, video'))return;
-  const img=document.createElement('img');
-  img.src=`assets/hero/${String(index+1).padStart(2,'0')}.jpg`;
-  img.alt='Автомобиль XUNAN';img.className='hero-photo-img';
-  img.onerror=()=>img.remove();slot.prepend(img);
+const intro = document.querySelector('.xunan-intro');
+intro?.querySelector('.replay')?.addEventListener('click', () => {
+  intro.classList.add('reset');
+  void intro.offsetWidth;
+  intro.classList.remove('reset');
 });
 const fmt=n=>new Intl.NumberFormat('ru-RU').format(n),featured=document.querySelector('#featuredCars');
 function addPhotoFallbacks(){document.querySelectorAll('.car-image img').forEach(img=>img.onerror=()=>{img.remove();const link=img.parentElement;link.classList.add('no-photo');link.textContent='Ожидается загрузка фото…'});}
