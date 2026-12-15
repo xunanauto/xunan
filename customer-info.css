@@ -30,3 +30,12 @@
 .quick-contact{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s}
 .quick-contact.is-visible{opacity:1;visibility:visible;pointer-events:auto}
 @media(prefers-reduced-motion:reduce){.quick-contact{transition:none}}
+
+.quick-contact > summary{
+ box-shadow:0 0 0 2px #fff,0 0 15px 3px #ffffffd9,0 3px 14px #81050538;
+}
+#carGrid{align-items:stretch}
+#carGrid > .car-card{display:flex;flex-direction:column}
+#carGrid .car-content{display:flex;flex-direction:column;flex:1}
+#carGrid .car-content > .button{margin-top:auto;min-height:50px}
+#carGrid .car-content > .rub-price{margin-bottom:16px}
