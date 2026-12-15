@@ -8,7 +8,7 @@
 .xunan-intro .copy{position:relative;z-index:2;width:56%}
 .xunan-intro h1,.xunan-intro p{margin:0}
 .xunan-intro h1{font-size:clamp(41px,5.1vw,93px);line-height:.98;letter-spacing:-.063em;font-weight:900}
-.xunan-intro .lead{font-size:clamp(16px,1.45vw,24px);line-height:1.45;margin:25px 0 32px}
+.xunan-intro .lead{font-size:clamp(16px,1.45vw,24px);font-weight:500;-webkit-text-stroke:.16px currentColor;line-height:1.45;margin:25px 0 32px}
 .xunan-intro .actions{display:flex;gap:12px;flex-wrap:wrap}
 .xunan-intro .shape{position:absolute;background:linear-gradient(125deg,#d2090c,var(--deep));inset:9% 0 18% 54%;clip-path:polygon(39% 0,100% 0,100% 100%,0 100%)}
 .xunan-intro .replay{position:absolute;right:var(--gutter);bottom:14px;z-index:4;font:inherit;font-size:14px;color:#29292c;background:#fff;border:1px solid #d5d6d9;border-radius:20px;padding:7px 15px;cursor:pointer}
