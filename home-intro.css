@@ -299,3 +299,18 @@ main #about .about-description p:last-child { margin-bottom: 0; }
     max-width: none;
   }
 }
+main #about.about-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+.company-gallery { position: relative; width: 100%; aspect-ratio: 4 / 3; min-width: 0; overflow: hidden; border-radius: 20px; background: #e9e9e7; isolation: isolate; }
+.company-gallery-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease; }
+.company-gallery-photo.is-active { opacity: 1; }
+.company-gallery-controls { position: absolute; z-index: 1; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 28px 22px 18px; background: linear-gradient(transparent, #0008); }
+.company-gallery-dots { display: flex; gap: 8px; }
+.company-gallery-dots button { position: relative; width: 28px; height: 4px; padding: 0; border: 0; border-radius: 4px; background: #ffffff70; cursor: pointer; }
+.company-gallery-dots button::after { content: ''; position: absolute; inset: -14px 0; }
+.company-gallery-dots button[aria-pressed="true"] { background: white; }
+.company-gallery-pause { border: 1px solid #ffffff70; border-radius: 20px; background: #0002; color: white; font: inherit; font-size: 12px; padding: 7px 12px; cursor: pointer; }
+.company-gallery button:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+@media (max-width: 1000px) { main #about .about-company-heading { white-space: normal; } }
+@media (max-width: 900px) { main #about.about-section { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .company-gallery { border-radius: 14px; } }
+@media (prefers-reduced-motion: reduce) { .company-gallery-photo { transition: none; } }
