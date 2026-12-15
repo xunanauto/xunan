@@ -291,3 +291,11 @@ main #about .about-description p:last-child { margin-bottom: 0; }
 @media (max-width: 700px) {
   main #about .about-description p { font-size: 16px; line-height: 1.65; }
 }
+
+@media (min-width: 1000px) {
+  main #about .about-company-heading {
+    white-space: nowrap;
+    font-size: clamp(24px, 2.25vw, 36px);
+    max-width: none;
+  }
+}
