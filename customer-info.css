@@ -1,5 +1,5 @@
-.quick-contact{position:fixed;right:16px;bottom:calc(54px + env(safe-area-inset-bottom));z-index:90}
-.quick-contact summary{background:#af0505;color:#fff;cursor:pointer;box-sizing:border-box;min-height:44px;padding:8px 10px;border-radius:9px;font-size:14px;font-weight:750;list-style:none;display:flex;align-items:center;gap:8px;border:1px solid #960505;box-shadow:0 3px 12px #81050525}
+.quick-contact{position:fixed;right:16px;bottom:calc(42px + env(safe-area-inset-bottom));z-index:90}
+.quick-contact summary{background:#af0505;color:#fff;cursor:pointer;box-sizing:border-box;min-height:44px;padding:9px 13px;border-radius:9px;font-size:15px;font-weight:750;list-style:none;display:flex;align-items:center;gap:8px;border:1px solid #960505;box-shadow:0 3px 12px #81050525}
 .quick-contact summary::after{content:"";width:7px;height:7px;border-top:2px solid currentColor;border-left:2px solid currentColor;transform:rotate(45deg);transition:transform .2s ease}
 .quick-contact[open] summary::after{transform:rotate(225deg)}
 .quick-contact summary:hover{background:#940707}
