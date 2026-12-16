@@ -14,7 +14,8 @@ window.XUNAN_CARS = [
     "priceCNY": 170000,
     "engine": "1,4 л",
     "power": "150PS",
-    "bodyNumber": "702447"
+    "bodyNumber": "702447",
+    "url": "catalog/audi-q3-2022-0/"
   },
   {
     "id": 1,
@@ -31,7 +32,8 @@ window.XUNAN_CARS = [
     "priceCNY": 141800,
     "engine": "1,4 л",
     "power": "150PS",
-    "bodyNumber": "508865"
+    "bodyNumber": "508865",
+    "url": "catalog/audi-a3l-limousine-2023-1/"
   },
   {
     "id": 2,
@@ -48,7 +50,8 @@ window.XUNAN_CARS = [
     "priceCNY": 179800,
     "engine": "1,4 л",
     "power": "150PS",
-    "bodyNumber": "764649"
+    "bodyNumber": "764649",
+    "url": "catalog/audi-q3-2022-2/"
   },
   {
     "id": 3,
@@ -65,7 +68,8 @@ window.XUNAN_CARS = [
     "priceCNY": 171800,
     "engine": "1,4 л",
     "power": "150PS",
-    "bodyNumber": "560348"
+    "bodyNumber": "560348",
+    "url": "catalog/audi-a3l-limousine-2023-3/"
   },
   {
     "id": 4,
@@ -82,7 +86,8 @@ window.XUNAN_CARS = [
     "priceCNY": 127800,
     "engine": "1,4 л",
     "power": "150PS",
-    "bodyNumber": "640818"
+    "bodyNumber": "640818",
+    "url": "catalog/audi-a3l-limousine-2021-4/"
   },
   {
     "id": 5,
@@ -99,7 +104,8 @@ window.XUNAN_CARS = [
     "priceCNY": 108000,
     "engine": "1,4 л",
     "power": "150PS",
-    "bodyNumber": "663701"
+    "bodyNumber": "663701",
+    "url": "catalog/audi-a3l-limousine-2021-5/"
   },
   {
     "id": 6,
@@ -116,7 +122,8 @@ window.XUNAN_CARS = [
     "priceCNY": 138800,
     "engine": "1,4 л",
     "power": "150PS",
-    "bodyNumber": ""
+    "bodyNumber": "",
+    "url": "catalog/audi-a3l-limousine-2022/"
   },
   {
     "id": 7,
@@ -133,7 +140,8 @@ window.XUNAN_CARS = [
     "priceCNY": 128800,
     "engine": "1,4 л",
     "power": "150PS",
-    "bodyNumber": "515564"
+    "bodyNumber": "515564",
+    "url": "catalog/audi-a3-sportback-2023/"
   },
   {
     "id": 8,
@@ -150,7 +158,8 @@ window.XUNAN_CARS = [
     "priceCNY": 143800,
     "engine": "1,5 л",
     "power": "140PS",
-    "bodyNumber": "334331"
+    "bodyNumber": "334331",
+    "url": "catalog/bmw-x1-2022/"
   },
   {
     "id": 9,
@@ -167,7 +176,8 @@ window.XUNAN_CARS = [
     "priceCNY": 98800,
     "engine": "1,5 л",
     "power": "131PS",
-    "bodyNumber": "649185"
+    "bodyNumber": "649185",
+    "url": "catalog/bmw-1-series-2023/"
   },
   {
     "id": 10,
@@ -184,7 +194,8 @@ window.XUNAN_CARS = [
     "priceCNY": 178800,
     "engine": "2,0 л",
     "power": "156PS",
-    "bodyNumber": "319010"
+    "bodyNumber": "319010",
+    "url": "catalog/bmw-3-series-2022/"
   },
   {
     "id": 11,
@@ -201,7 +212,8 @@ window.XUNAN_CARS = [
     "priceCNY": 122800,
     "engine": "1,5 л",
     "power": "131PS",
-    "bodyNumber": "028920"
+    "bodyNumber": "028920",
+    "url": "catalog/honda-xr-v-2023/"
   },
   {
     "id": 12,
@@ -218,7 +230,8 @@ window.XUNAN_CARS = [
     "priceCNY": 75800,
     "engine": "1,5 л",
     "power": "124PS",
-    "bodyNumber": "003332"
+    "bodyNumber": "003332",
+    "url": "catalog/honda-life-2023/"
   },
   {
     "id": 13,
@@ -235,7 +248,8 @@ window.XUNAN_CARS = [
     "priceCNY": 88000,
     "engine": "1,5 л",
     "power": "113 ps",
-    "bodyNumber": "760215"
+    "bodyNumber": "760215",
+    "url": "catalog/volkswagen-t-cross-2022/"
   },
   {
     "id": 14,
@@ -252,7 +266,8 @@ window.XUNAN_CARS = [
     "priceCNY": 94800,
     "engine": "1,4 л",
     "power": "150ps",
-    "bodyNumber": "221976"
+    "bodyNumber": "221976",
+    "url": "catalog/volkswagen-t-roc-2021/"
   },
   {
     "id": 15,
@@ -269,7 +284,8 @@ window.XUNAN_CARS = [
     "priceCNY": 97800,
     "engine": "1,4 л",
     "power": "150ps",
-    "bodyNumber": "382414"
+    "bodyNumber": "382414",
+    "url": "catalog/volkswagen-t-roc-2022/"
   },
   {
     "id": 16,
@@ -286,7 +302,8 @@ window.XUNAN_CARS = [
     "priceCNY": 129800,
     "engine": "1,4 л",
     "power": "150PS",
-    "bodyNumber": "300006"
+    "bodyNumber": "300006",
+    "url": "catalog/volkswagen-golf-2022/"
   },
   {
     "id": 17,
@@ -303,7 +320,8 @@ window.XUNAN_CARS = [
     "priceCNY": 109800,
     "engine": "1,4 л",
     "power": "150PS",
-    "bodyNumber": "011782"
+    "bodyNumber": "011782",
+    "url": "catalog/volkswagen-lamando-l-2023/"
   },
   {
     "id": 18,
@@ -320,7 +338,8 @@ window.XUNAN_CARS = [
     "priceCNY": 84800,
     "engine": "1,4 л",
     "power": "150PS",
-    "bodyNumber": "050410"
+    "bodyNumber": "050410",
+    "url": "catalog/volkswagen-lavida-2022/"
   },
   {
     "id": 19,
@@ -337,7 +356,8 @@ window.XUNAN_CARS = [
     "priceCNY": 94800,
     "engine": "1,4 л",
     "power": "150PS",
-    "bodyNumber": "250958"
+    "bodyNumber": "250958",
+    "url": "catalog/volkswagen-tharu-2021/"
   },
   {
     "id": 20,
@@ -354,7 +374,8 @@ window.XUNAN_CARS = [
     "priceCNY": 53000,
     "engine": "1,5 л",
     "power": "112ps",
-    "bodyNumber": "903476"
+    "bodyNumber": "903476",
+    "url": "catalog/toyota-yaris-l-2022/"
   },
   {
     "id": 21,
@@ -371,7 +392,8 @@ window.XUNAN_CARS = [
     "priceCNY": 78000,
     "engine": "1,2 л",
     "power": "116",
-    "bodyNumber": "748332"
+    "bodyNumber": "748332",
+    "url": "catalog/toyota-levin-2023/"
   },
   {
     "id": 22,
@@ -388,7 +410,8 @@ window.XUNAN_CARS = [
     "priceCNY": 122800,
     "engine": "2,0 л",
     "power": "158PS",
-    "bodyNumber": "535487"
+    "bodyNumber": "535487",
+    "url": "catalog/mazda-cx-30-2022/"
   },
   {
     "id": 23,
@@ -405,6 +428,7 @@ window.XUNAN_CARS = [
     "priceCNY": 79800,
     "engine": "1,5 л",
     "power": "115PS",
-    "bodyNumber": "083744"
+    "bodyNumber": "083744",
+    "url": "catalog/kia-k3-2022/"
   }
 ];

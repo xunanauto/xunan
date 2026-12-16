@@ -148,7 +148,7 @@ h1 {font-size:50px;line-height:1.02;letter-spacing:-1.8px;margin:0 0 11px;font-w
 
 .feature-list {display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px;color:#40464e}
 
-.detail-info h2 {font-size:24px;margin:0 0 4px}
+.detail-info :is(h1,h2) {font-size:24px;margin:0 0 4px}
 
 .detail-info>p {color:#59616b;font-size:12px;margin:0 0 15px}
 
@@ -314,7 +314,7 @@ h1 {font-size:43px}
 .car-price {font-size:15px}
 .detail-grid {grid-template-columns:1fr}
 .gallery-main {height:225px}
-.detail-info h2 {font-size:21px}
+.detail-info :is(h1,h2) {font-size:21px}
 .detail-price {padding:10px}
 .detail-price strong {font-size:18px}
 .detail-price .button {padding:9px 10px;font-size:9px}
@@ -851,7 +851,7 @@ body {font-size:18px;line-height:1.6}
 
 .benefits small {font-size:15px}
 
-.detail-info h2 {font-size:34px;line-height:1.2}
+.detail-info :is(h1,h2) {font-size:34px;line-height:1.2}
 
 .detail-info>p {font-size:17px;line-height:1.5}
 
@@ -909,7 +909,7 @@ body {font-size:18px;line-height:1.6}
 .benefit-icon {width:32px;height:32px}
 .benefits b {font-size:15px}
 .benefits small {font-size:13px}
-.detail-info h2 {font-size:30px}
+.detail-info :is(h1,h2) {font-size:30px}
 .detail-info>p {font-size:16px}
 .detail-meta {font-size:14px}
 .detail-price strong {font-size:26px}
@@ -2210,10 +2210,10 @@ body :is(.button, button, input[type="submit"], [role="button"]):not(:disabled, 
 }
 
 /* Vehicle details on the home page and in the catalog */
-.car-card a.button-outline[href^="vehicle.html"]{
+.car-card a.button-outline{
   border:1px solid #d5989e;background:#fff;color:#b80d19;text-shadow:none;box-shadow:none
 }
-.car-card a.button-outline[href^="vehicle.html"]:is(:hover,:focus-visible,:active){
+.car-card a.button-outline:is(:hover,:focus-visible,:active){
   background:#d51927;color:white;border-color:#d51927
 }
 
