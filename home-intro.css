@@ -443,14 +443,22 @@ main .section-wrap.order-cta {margin-inline:auto;width:calc(min(1640px,96%) + mi
 @media(min-width:761px){.trip li span{width:50px;height:50px;font-size:16px}.trip{margin:100px 0 80px}}
 
 #featured .stock-carousel-arrow {
-  --edge: to left;
-  --ink: #b80d19;
-  background: linear-gradient(var(--edge), var(--ink) 0 38%, #d34b56 51%, #f6c6ca 76%, #fff 100%);
+  --ink: #bd0e1b;
+  background: transparent !important;
   border: none;
   border-radius: 0;
   box-shadow: none !important;
 }
-#featured .stock-carousel-arrow.is-next { --edge: to right; }
-#featured .stock-carousel-arrow:hover { --ink: #d51927; }
-#featured .stock-carousel-arrow.is-prev::before { left: 72%; }
-#featured .stock-carousel-arrow.is-next::before { left: 28%; }
+#featured .stock-carousel-arrow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, var(--ink) 0 5px, #c91521 9px, #d33f49 33%, #ec959c88 57%, #fff0 98%);
+  mask-image: linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);
+  pointer-events: none;
+}
+#featured .stock-carousel-arrow.is-next::after { transform: scaleX(-1); }
+#featured .stock-carousel-arrow:hover { --ink: #e01223; }
+#featured .stock-carousel-arrow::before { z-index: 1; width: 8px; height: 8px; }
+#featured .stock-carousel-arrow.is-prev::before { left: calc(100% - 8px); }
+#featured .stock-carousel-arrow.is-next::before { left: 8px; }
