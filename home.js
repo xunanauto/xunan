@@ -72,16 +72,36 @@ window.addEventListener('xunan-rate-updated', event => {
 const menu=document.querySelector('.menu-toggle');
 if(menu)menu.onclick=()=>document.querySelector('.topbar nav').classList.toggle('open');
 document.querySelectorAll('.topbar nav a').forEach(a=>a.onclick=()=>document.querySelector('.topbar nav').classList.remove('open'));
-const processCards=[...document.querySelectorAll('.process-steps article')];
-if(processCards.length){
-  let activeStep=0,stepTimer;
-  function setActiveStep(index){activeStep=(index+processCards.length)%processCards.length;processCards.forEach((card,n)=>card.classList.toggle('is-highlighted',n===activeStep))}
-  function startStepCycle(){clearInterval(stepTimer);stepTimer=setInterval(()=>setActiveStep(activeStep+1),2000)}
-  processCards.forEach((card,index)=>{
-    card.addEventListener('mouseenter',()=>{clearInterval(stepTimer);setActiveStep(index)});
-    card.addEventListener('mouseleave',startStepCycle);
-    card.addEventListener('focusin',()=>{clearInterval(stepTimer);setActiveStep(index)});
-    card.addEventListener('focusout',event=>{if(!card.contains(event.relatedTarget))startStepCycle()});
-  });
-  setActiveStep(0);startStepCycle();
+const trip=document.querySelector('.trip');
+if(trip){
+  const road=trip.querySelector('.trip-road'), line=trip.querySelector('path');
+  const car=trip.querySelector('.trip-car'), stops=[...trip.querySelectorAll('li')];
+  const narrow=matchMedia('(max-width:760px)'), reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const widePath=line.getAttribute('d');
+  let frame,visible=false;
+  function startTrip(){
+    cancelAnimationFrame(frame);
+    const small=narrow.matches;
+    road.setAttribute('viewBox',small?'0 0 80 400':'0 0 1000 100');
+    line.setAttribute('d',small?'M20 40 C20 75 60 85 60 120 S20 165 20 200 S60 245 60 280 S20 325 20 360':widePath);
+    stops.forEach(s=>s.classList.toggle('lit',reduced.matches));
+    if(!visible||reduced.matches)return;
+    const length=line.getTotalLength(), sx=road.clientWidth/(small?80:1000), sy=road.clientHeight/(small?400:100);
+    const start=performance.now();
+    function draw(now){
+      const time=(now-start)%12000, i=Math.min(4,Math.floor(time/2500));
+      const t=Math.max(0,Math.min(1,(time-i*2500-1250)/1250));
+      const distance=length*Math.min(1,(i+t*t*(3-2*t))/4);
+      const p=line.getPointAtLength(distance), a=line.getPointAtLength(Math.max(0,distance-1)), b=line.getPointAtLength(Math.min(length,distance+1));
+      car.style.left=p.x*sx+'px';car.style.top=p.y*sy+'px';
+      car.style.setProperty('--angle',Math.atan2((b.y-a.y)*sy,(b.x-a.x)*sx)+'rad');
+      car.style.opacity=Math.min(1,time/300,(12000-time)/350);
+      stops.forEach((s,j)=>s.classList.toggle('lit',j===i));
+      frame=requestAnimationFrame(draw);
+    }
+    frame=requestAnimationFrame(draw);
+  }
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;startTrip()}).observe(trip);
+  new ResizeObserver(startTrip).observe(trip);
+  reduced.addEventListener('change',startTrip);
 }

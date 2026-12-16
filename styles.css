@@ -2211,10 +2211,11 @@ body :is(.button, button, input[type="submit"], [role="button"]):not(:disabled, 
 
 /* Vehicle details on the home page and in the catalog */
 .car-card a.button-outline[href^="vehicle.html"] {
-  color: #aa1424;
-  background: linear-gradient(175deg, #fff 10%, #fff6f7 50%, #ffdee3);
+  color: #fff;
+  text-shadow: 0 1px 3px #344050aa;
+  background: linear-gradient(175deg, #bbc1c8, #939da9 52%, #818c99);
   border: none;
-  box-shadow: inset 0 2px 2px #fff, inset 0 -3px 4px #b80d1912, 0 4px 10px #9f16251c;
+  box-shadow: inset 0 2px 2px #fff, inset 0 -3px 4px #42526630, 0 4px 10px #36445220;
 }
 .car-card a.button-outline[href^="vehicle.html"]:is(:hover, :focus-visible, :active) {
   color: white;
