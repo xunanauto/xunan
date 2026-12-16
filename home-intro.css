@@ -359,7 +359,7 @@ main #about.about-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08
 }
 #featured.stock-carousel {
   --arrow-width: clamp(35px, 2.5vw, 41px);
-  --side-space: calc(var(--arrow-width) + clamp(26px, 2vw, 36px));
+  --side-space: calc(var(--arrow-width) + clamp(32px, 2.5vw, 46px));
 }
 #featured .section-heading, #featured .stock-carousel-frame { padding-inline: var(--side-space); }
 #featured .section-heading a { color: #b80d19; font-weight: 700; text-decoration: none; }
@@ -374,7 +374,7 @@ main #about.about-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08
   main #about .company-gallery { align-self: center; }
 }
 @media (max-width: 700px) {
-  #featured.stock-carousel { --arrow-width: 29px; --side-space: 44px; }
+  #featured.stock-carousel { --arrow-width: 29px; --side-space: 49px; }
   .stock-carousel-arrow.is-prev { left: 0; }
   .stock-carousel-arrow.is-next { right: 0; }
 }
@@ -395,4 +395,9 @@ main #about.about-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08
 @media (min-width: 781px) {
   .xunan-intro { padding-top: max(115px, min(7vw, 125px)); }
   .xunan-intro .brand-marquee { top: clamp(32px, 3.5vw, 62px); }
+}
+
+@media (min-width: 701px) {
+  #featured .stock-carousel-arrow.is-prev { left: max(-14px, -1vw); }
+  #featured .stock-carousel-arrow.is-next { right: max(-14px, -1vw); }
 }
