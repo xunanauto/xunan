@@ -272,8 +272,11 @@
 .xunan-intro .brand-mark--korean{mix-blend-mode:normal}
 
 /* A wider company introduction, with the existing three facts retained. */
-main #about.about-section {
+main #about.about-section, main .section-wrap.order-cta {
   width: min(1540px, 94%);
+  margin-inline: auto;
+}
+main #about.about-section {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: clamp(32px, 4vw, 72px);
 }
