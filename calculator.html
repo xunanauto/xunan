@@ -50,6 +50,17 @@
   .cost-breakdown .fineprint { font-size: 14px; line-height: 1.5; }
   .notice.customs-notice { text-align: justify; }
 }
+@media (min-width:701px) {
+  .cost-breakdown .broker-row {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 36px minmax(90px,30%);
+    gap:10px;
+  }
+}
+.cost-breakdown .broker-row > b {text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:700px) {
+  .cost-breakdown .broker-row {grid-template-columns:minmax(0,1fr) 90px}
+}
 </style><link rel="stylesheet" href="heading-sizes.css?v=1"><link rel="stylesheet" href="customer-info.css?v=contact-fit-8"></head><body>
 <header class="topbar"><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.webp" fetchpriority="high" alt="XUNAN Automobile Trade"></a><button class="menu-toggle" aria-label="Открыть меню">☰</button><nav><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="order.html">Машина на заказ</a><a href="calculator.html">Расчёт</a><a href="index.html#about">О компании</a><a href="index.html#contacts">Контакты</a></nav><a class="button button-light" href="order.html">Оставить заявку</a></header><div class="currency-bar" hidden>Юань ЦБ РФ (CNY/RUB): <b id="cnyRate"></b> <span id="cnyRateDate"></span></div>
 <main class="section-wrap catalog-page"><div class="crumb"><a href="index.html">Главная</a>　/　<a href="catalog.html">Каталог</a>　/　Расчёт стоимости</div><div class="section-heading"><div><p class="eyebrow red">ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ</p><h2>Из чего складывается стоимость</h2><p class="muted">Укажите цену автомобиля и курс, чтобы получить предварительный расчёт.</p></div></div><div class="cost-layout"><article class="cost-car"><div class="car-placeholder">Расчёт</div><b id="calcCarName">Автомобиль из каталога</b><hr><label class="calc-field">Цена автомобиля, ¥<input id="calcPrice" type="number" min="0"></label><label class="calc-field">Курс, ₽ за ¥<input id="calcRate" type="number" step="0.0001" min="0"></label>
