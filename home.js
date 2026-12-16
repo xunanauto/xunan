@@ -4,7 +4,7 @@ const mobileHomepage = matchMedia('(max-width: 700px)');
 function renderFeatured(rate){
   const cars=window.XUNAN_CARS||[];
   if(!featured)return;
-  featured.innerHTML=cars.slice(0,mobileHomepage.matches ? 5 : 3).map(c=>'<article class="car-card"><div class="car-image"><a class="car-image-link" href="vehicle.html?id='+c.id+'" aria-label="Открыть '+c.title+'"><img src="assets/cars/'+c.id+'/cover-640.webp" alt="'+c.title+'" loading="lazy"></a></div><div class="car-content"><h3>'+c.title+'</h3><div class="car-trim">'+c.trim+'</div><div class="car-meta">'+c.color+'　·　'+fmt(c.mileage)+' км　·　'+c.engine+'</div><strong class="car-price">'+fmt(c.priceCNY)+' ¥</strong><small class="rub-price">'+formatCnyRubPrice(c.priceCNY,rate.value)+'</small><a class="button button-outline" href="vehicle.html?id='+c.id+'">Подробнее</a></div></article>').join('');
+  featured.innerHTML=cars.slice(0,7).map(c=>'<article class="car-card"><div class="car-image"><a class="car-image-link" href="vehicle.html?id='+c.id+'" aria-label="Открыть '+c.title+'"><img src="assets/cars/'+c.id+'/cover-640.webp" alt="'+c.title+'" loading="lazy"></a></div><div class="car-content"><h3>'+c.title+'</h3><div class="car-trim">'+c.trim+'</div><div class="car-meta">'+c.color+'　·　'+fmt(c.mileage)+' км　·　'+c.engine+'</div><strong class="car-price">'+fmt(c.priceCNY)+' ¥</strong><small class="rub-price">'+formatCnyRubPrice(c.priceCNY,rate.value)+'</small><a class="button button-outline" href="vehicle.html?id='+c.id+'">Подробнее</a></div></article>').join('');
   addPhotoFallbacks();
 }
 featured?.addEventListener('error',()=>{},true);
@@ -38,7 +38,7 @@ function setupFeaturedCarousel() {
   }
 
   function sync() {
-    if (!mobileHomepage.matches || !featured.childElementCount) return;
+    if (!featured.childElementCount) return;
     active = 0;
     Array.from(featured.children).forEach((card, index) => {
       if (Math.abs(offset(card) - featured.scrollLeft) <
@@ -56,7 +56,7 @@ function setupFeaturedCarousel() {
 
   function schedule() {
     clearTimeout(timer);
-    if (!mobileHomepage.matches || motion.matches || !visible || pointerDown ||
+    if (motion.matches || featured.matches(':hover') || !visible || pointerDown ||
         document.hidden || featured.childElementCount < 2 || featured.contains(document.activeElement)) return;
     timer = setTimeout(() => {
       const next = (active + 1) % featured.childElementCount;
@@ -68,22 +68,16 @@ function setupFeaturedCarousel() {
   function updateLayout() {
     const mobile = mobileHomepage.matches;
     renderFeatured(window.XUNAN_RATE);
-    section.classList.toggle('mobile-stock', mobile);
+    section.classList.add('stock-carousel');
     const orderCopy = document.querySelector('.mobile-order-copy');
     orderCopy.hidden = !mobile;
-    stockLabel.textContent = mobile ? 'АВТО В НАЛИЧИИ' : desktopLabel;
+    stockLabel.textContent = 'АВТОМОБИЛИ ИЗ КАТАЛОГА';
     processHeading.textContent = mobile ? 'Этапы перевозки' : desktopProcessTitle;
-    if (mobile) {
-      process.before(section);
-      if (featured.childElementCount) featured.append(catalogCard);
-      featured.tabIndex = 0;
-      featured.setAttribute('aria-label','Карточки автомобилей');
-      go(0);
-    } else {
-      position.after(section);
-      featured.removeAttribute('tabindex');
-      featured.removeAttribute('aria-label');
-    }
+    document.querySelector('#about').after(section);
+    if (featured.childElementCount) featured.append(catalogCard);
+    featured.tabIndex = 0;
+    featured.setAttribute('aria-label', 'Подборка автомобилей с автоматической прокруткой');
+    go(0);
     schedule();
   }
 
@@ -106,6 +100,8 @@ function setupFeaturedCarousel() {
   for (const name of ['pointerup','pointercancel']) {
     window.addEventListener(name,() => { if (pointerDown) { pointerDown = false; schedule(); } });
   }
+  featured.addEventListener('mouseenter',schedule);
+  featured.addEventListener('mouseleave',schedule);
   featured.addEventListener('focusin',schedule);
   featured.addEventListener('focusout',() => setTimeout(schedule,0));
   document.addEventListener('visibilitychange',schedule);
