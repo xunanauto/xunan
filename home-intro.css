@@ -452,12 +452,12 @@ main .section-wrap.order-cta {margin-inline:auto;width:calc(min(1640px,96%) + mi
 #featured .stock-carousel-arrow::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(to left, var(--ink) 0 5px, #c91521 9px, #d33f49 33%, #ec959c88 57%, #fff0 98%);
+  inset: 0 0 0 max(-0.9vw, -30px);
+  background: linear-gradient(to left, var(--ink) 0 4%, #bd0e1bee 16%, #bd0e1bc9 30%, #bd0e1b8c 46%, #bd0e1b4d 62%, #bd0e1b20 77%, #bd0e1b08 90%, #bd0e1b00 100%);
   mask-image: linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);
   pointer-events: none;
 }
-#featured .stock-carousel-arrow.is-next::after { transform: scaleX(-1); }
+#featured .stock-carousel-arrow.is-next::after { inset-inline: 0 max(-0.9vw, -30px); transform: scaleX(-1); }
 #featured .stock-carousel-arrow:hover { --ink: #e01223; }
 #featured .stock-carousel-arrow::before { z-index: 1; width: 8px; height: 8px; }
 #featured .stock-carousel-arrow.is-prev::before { left: calc(100% - 8px); }
