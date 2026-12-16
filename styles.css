@@ -2210,14 +2210,9 @@ body :is(.button, button, input[type="submit"], [role="button"]):not(:disabled, 
 }
 
 /* Vehicle details on the home page and in the catalog */
-.car-card a.button-outline[href^="vehicle.html"] {
-  color: #fff;
-  text-shadow: 0 1px 3px #344050aa;
-  background: linear-gradient(175deg, #bbc1c8, #939da9 52%, #818c99);
-  border: none;
-  box-shadow: inset 0 2px 2px #fff, inset 0 -3px 4px #42526630, 0 4px 10px #36445220;
+.car-card a.button-outline[href^="vehicle.html"]{
+  border:1px solid #d5989e;background:#fff;color:#b80d19;text-shadow:none;box-shadow:none
 }
-.car-card a.button-outline[href^="vehicle.html"]:is(:hover, :focus-visible, :active) {
-  color: white;
-  background: #d51927;
+.car-card a.button-outline[href^="vehicle.html"]:is(:hover,:focus-visible,:active){
+  background:#d51927;color:white;border-color:#d51927
 }

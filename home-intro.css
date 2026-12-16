@@ -436,13 +436,7 @@ main .section-wrap.order-cta {margin-inline:auto;width:calc(min(1640px,96%) + mi
  .trip-car{display:none}
 }
 
-#featured .car-card a.button-outline[href^="vehicle.html"]{
-  border:1px solid #d5989e;background:#fff;color:#b80d19;text-shadow:none;box-shadow:none
-}
-#featured .car-card a.button-outline[href^="vehicle.html"]:is(:hover,:focus-visible,:active){
-  background:#d51927;color:white;border-color:#d51927
-}
-.trip-road{filter:drop-shadow(0 5px 3px #21344826)}
+.trip-road{overflow:visible;filter:drop-shadow(0 0 6px #65728366)}
 .trip li span{background:linear-gradient(#fff,#e9edf3);border:3px solid white;box-shadow:0 3px 0 #b5beca,0 6px 12px #24364e36}
 .trip li.lit span{background:linear-gradient(#ed3443,#ab0013);box-shadow:0 0 0 7px #f62c3933,0 4px 0 #8e1420,0 5px 20px #c00b2344}
 .trip-car{filter:drop-shadow(1px 5px 3px #13203277)}
