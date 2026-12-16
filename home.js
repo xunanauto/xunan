@@ -29,14 +29,32 @@ function setupFeaturedCarousel() {
   let visible = false, dragging = false, previous = 0, position = 0, resumeAt = 0, frame;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const cycleWidth = () => featured.children[originals.length].offsetLeft - featured.firstElementChild.offsetLeft;
+  let nextSlide = 0;
+  const step = () => featured.children[1].offsetLeft - featured.children[0].offsetLeft;
+  function slide(direction) {
+    const cycle = cycleWidth(), width = step();
+    if (!cycle || !width) return;
+    let current = Math.round(featured.scrollLeft / width);
+    if (current >= originals.length || (current === 0 && direction < 0)) {
+      current = current >= originals.length ? current - originals.length : originals.length;
+      featured.scrollLeft = current * width;
+    }
+    featured.scrollTo({left: (current + direction) * width, behavior: motion.matches ? 'instant' : 'smooth'});
+    nextSlide = performance.now() + 4800;
+  }
   function animate(time) {
     const delta = Math.min(time - (previous || time), 50);
     previous = time;
     if (visible && !document.hidden && !motion.matches && !dragging && time > resumeAt &&
         !viewport.querySelector(':focus-visible')) {
+      if (mobileHomepage.matches) {
+        if (!nextSlide) nextSlide = time + 4800;
+        if (time >= nextSlide) slide(1);
+      } else {
       position += delta * .026;
       const cycle = cycleWidth();
       if (cycle > 0) { position %= cycle; featured.scrollLeft = position; }
+      }
     }
     else { position = featured.scrollLeft; }
     frame = requestAnimationFrame(animate);
@@ -46,6 +64,7 @@ function setupFeaturedCarousel() {
     button.className = 'stock-carousel-arrow ' + (direction < 0 ? 'is-prev' : 'is-next');
     button.type = 'button'; button.setAttribute('aria-label', label);
     button.onclick = () => {
+      if (mobileHomepage.matches) return slide(direction);
       const cycle = cycleWidth();
       if (direction < 0 && featured.scrollLeft < 1) featured.scrollLeft = cycle;
       featured.scrollBy({left: direction * (featured.firstElementChild.getBoundingClientRect().width + 20), behavior: motion.matches ? 'instant' : 'smooth'});
@@ -53,6 +72,9 @@ function setupFeaturedCarousel() {
     };
     viewport.append(button);
   }
+  featured.addEventListener('scroll', () => {
+    if (mobileHomepage.matches) nextSlide = performance.now() + 4800;
+  }, {passive:true});
   featured.tabIndex = 0;
   featured.setAttribute('aria-label','Шесть автомобилей с самой низкой ценой');
   featured.addEventListener('pointerdown', () => dragging = true);

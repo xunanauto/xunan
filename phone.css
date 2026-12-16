@@ -1,0 +1,65 @@
+/* Phone layouts only. Loaded after section-specific styles. */
+@media(max-width:700px){
+  :root{--side:clamp(16px,4.6vw,26px)}
+  header.topbar{height:70px;padding:0 10px;gap:6px;min-height:0}
+  header.topbar>.brand{height:56px;justify-content:center}
+  header.topbar>.brand>.brand-logo{translate:none;max-height:52px;max-width:min(100%,165px)}
+  header.topbar>.button{min-height:44px;font-size:clamp(12px,3.35vw,15px);padding:9px 10px}
+  header.topbar>nav{top:100%;max-height:75vh;overflow:auto}
+  header.topbar>nav a{min-height:44px;display:flex;align-items:center}
+  body .currency-bar{padding:7px 6px;gap:5px;font-size:clamp(10px,2.95vw,13px);flex-wrap:wrap}
+  .currency-bar b{font-size:14px}
+  main.section-wrap,main>.customer-page,main #about.about-section,main #reviews,main #process>.section-wrap,main>.section-wrap.order-cta{width:calc(100% - 2 * var(--side));margin-inline:auto}
+  main.section-wrap{padding-block:22px 36px}
+  main .crumb{margin-bottom:14px;line-height:1.55;flex-wrap:wrap}
+  main .crumb a{color:#b80d19;text-decoration:none}
+  main.catalog-page>.section-heading h1,main .order-intro h1,main.vehicle-page #carTitle,main .customer-page h1{font-size:clamp(26px,7vw,34px);line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+  main #reviews h2,main #about .about-copy h2,main #featured .section-heading h2,main #process h2,main .order-cta h2,main .section-heading h2{font-size:clamp(23px,6.4vw,30px);line-height:1.16;letter-spacing:-.035em;text-wrap:balance}
+  main #home.xunan-intro{--gutter:var(--side);padding:82px var(--side) 0}
+  #home .brand-marquee{top:16px}
+  #home .copy{transform:none}
+  #home #headline{font-size:clamp(31px,9vw,54px);max-width:100%;letter-spacing:-.04em;line-height:1.02}
+  #home .lead{font-size:clamp(15px,4vw,18px);line-height:1.45;margin:16px 0 18px;text-wrap:pretty}
+  #home .lead br{display:none}
+  #home .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #home .actions .intro-button{font-size:clamp(13px,3.65vw,16px);min-height:48px;padding:10px 4px;line-height:1.2}
+  #home .scene{margin-top:22px;margin-bottom:12px;aspect-ratio:1.68}
+  #home .shape,#home .hero-map-panel{height:calc(59.52vw + 10px);inset:auto 0 0 0;clip-path:polygon(35% 0,100% 0,100% 100%,0 100%)}
+  #home .hero-map-panel .hero-map{translate:-6px 5px}
+  #home .hero-map-context{translate:-6px 5px}
+  #home .car--front{--position:1%}
+  main #home+.benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:calc(100% - 2 * var(--side));margin:12px auto 0;padding:0;gap:10px;background:none;border:0;box-shadow:none}
+  #home+.benefits article{display:block;padding:13px 10px;min-height:0;border:1px solid #e6e8ed;border-radius:12px}
+  #home+.benefits .benefit-icon{width:26px;height:26px;display:block;margin:0 0 9px}
+  #home+.benefits b{display:block;font-size:15px}
+  #home+.benefits small{display:block;font-size:13px;line-height:1.4;margin-top:5px}
+  main #about.about-section{padding:32px 0 16px;gap:18px}
+  main #about .about-description p,main #featured .section-heading .muted,#reviews .review-intro{font-size:16px;line-height:1.5}
+  main #about .about-company-heading{margin-bottom:14px}
+  main #featured.stock-carousel{width:100%;padding:20px 0}
+  main #featured .section-heading{padding-inline:var(--side);margin:0 0 18px}
+  main #featured .stock-carousel-frame{padding-inline:32px}
+  main #featured.stock-carousel .featured-grid{scroll-snap-type:x mandatory;align-items:stretch}
+  main #featured.stock-carousel .car-card{flex:0 0 100%;scroll-snap-align:start}
+  main #featured.stock-carousel .car-image{height:auto;min-height:0;aspect-ratio:1.5;flex:0 0 auto}
+  main #featured .stock-carousel-arrow{width:32px;height:84px;top:calc(50% - 47px);bottom:auto}
+  main #featured .stock-carousel-arrow::before{width:16px}
+  main #reviews{margin:10px auto 30px}
+  main #process .trip-link{font-size:16px;line-height:1.5}
+  main #process .trip li{left:92px;width:calc(100% - 92px)}
+  main #process .trip li span{left:-72px}
+  main #process .trip li:nth-child(even) span{left:-32px}
+  main>.section-wrap.order-cta{background:#fff8f8;border-color:#f4dede;padding:20px;margin-block:16px 28px}
+  main>.order-cta.section-wrap .mobile-order-copy{display:none}
+  main>.order-cta.section-wrap>div>p:last-child{display:block;font-size:15px}
+  main.vehicle-page .gallery-main{height:auto;aspect-ratio:4/3;border-radius:12px}
+  main.vehicle-page #photoPlaceholder{font-size:16px}
+  main.vehicle-page #galleryThumbs{display:flex;overflow-x:auto;gap:7px;scrollbar-width:none;max-width:100%;padding:2px 0}
+  main.vehicle-page #galleryThumbs button{flex:0 0 21%;height:auto;aspect-ratio:4/3}
+  main.vehicle-page .vehicle-gallery-column,main.vehicle-page .detail-grid,main.vehicle-page .detail-info{min-width:0;max-width:100%}
+  main .cost-car .car-placeholder:not(:has(img)){display:none}
+  main input,main select,main textarea{font-size:16px}
+  main #process .purchase-list article{gap:10px;padding:16px}
+  main #process .purchase-list h3{font-size:17px}
+  main #process .purchase-list p{line-height:1.48}
+}
