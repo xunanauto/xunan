@@ -464,3 +464,9 @@ main .section-wrap.order-cta {gap:clamp(14px,2vw,32px)}
   main #about.about-section, main #process > .section-wrap, main > .section-wrap.order-cta { width: 87%; }
   #featured.stock-carousel { width: 90%; }
 }
+
+@media (min-width: 901px) and (max-width: 1599px) {
+  .xunan-intro .hero-map-panel .hero-map,
+  .xunan-intro .hero-map-context { translate: -28px 25px; }
+  main #about.about-section { column-gap: calc(5.5vw + 26px); }
+}
