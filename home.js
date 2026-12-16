@@ -4,7 +4,7 @@ const mobileHomepage = matchMedia('(max-width: 700px)');
 function renderFeatured(rate){
   const cars=window.XUNAN_CARS||[];
   if(!featured)return;
-  featured.innerHTML=[...cars].filter(c=>Number(c.priceCNY)>0).sort((a,b)=>a.priceCNY-b.priceCNY).slice(0,6).map(c=>'<article class="car-card" data-car-id="'+c.id+'"><div class="car-image"><a class="car-image-link" href="vehicle.html?id='+c.id+'" aria-label="Открыть '+c.title+'"><img src="assets/cars/'+c.id+'/cover-640.webp" alt="'+c.title+'" loading="lazy"></a></div><div class="car-content"><h3>'+c.title+'</h3><div class="car-trim">'+c.trim+'</div><div class="car-meta">'+c.color+'　·　'+fmt(c.mileage)+' км　·　'+c.engine+'</div><strong class="car-price">'+fmt(c.priceCNY)+' ¥</strong><small class="rub-price">'+formatCnyRubPrice(c.priceCNY,rate.value)+'</small><a class="button button-outline" href="vehicle.html?id='+c.id+'">Подробнее</a></div></article>').join('');
+  featured.innerHTML=[...cars].filter(c=>Number(c.priceCNY)>0 && c.model!=='Yaris L').sort((a,b)=>a.priceCNY-b.priceCNY).slice(0,6).map(c=>'<article class="car-card" data-car-id="'+c.id+'"><div class="car-image"><a class="car-image-link" href="vehicle.html?id='+c.id+'" aria-label="Открыть '+c.title+'"><img src="assets/cars/'+c.id+'/cover-640.webp" alt="'+c.title+'" loading="lazy"></a></div><div class="car-content"><h3>'+c.title+'</h3><div class="car-trim">'+c.trim+'</div><div class="car-meta">'+c.color+'　·　'+fmt(c.mileage)+' км　·　'+c.engine+'</div><strong class="car-price">'+fmt(c.priceCNY)+' ¥</strong><small class="rub-price">'+formatCnyRubPrice(c.priceCNY,rate.value)+'</small><a class="button button-outline" href="vehicle.html?id='+c.id+'">Подробнее</a></div></article>').join('');
   addPhotoFallbacks();
 }
 featured?.addEventListener('error',()=>{},true);
@@ -15,10 +15,13 @@ function setupFeaturedCarousel() {
   section.classList.add('stock-carousel');
   renderFeatured(window.XUNAN_RATE);
   const catalogCard = document.createElement('a');
-  catalogCard.className = 'mobile-stock-catalog';
+  catalogCard.className = 'stock-catalog-link button';
   catalogCard.href = 'catalog.html';
   catalogCard.textContent = 'Перейти в каталог →';
-  featured.append(catalogCard);
+  const catalogFooter = document.createElement('div');
+  catalogFooter.className = 'stock-catalog-footer';
+  catalogFooter.append(catalogCard);
+  section.append(catalogFooter);
   const originals = [...featured.children];
   originals.forEach(card => {
     const clone = card.cloneNode(true);

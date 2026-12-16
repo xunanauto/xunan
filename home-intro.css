@@ -347,3 +347,31 @@ main #about.about-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08
 .stock-carousel-arrow:hover { background: #fff3f3; }
 .stock-carousel-arrow:focus-visible { outline: 2px solid #b80d19; outline-offset: 3px; }
 @media (max-width: 700px) { .stock-carousel-arrow { width: 34px; height: 34px; font-size: 25px; } .stock-carousel-arrow.is-prev { left: -8px; } .stock-carousel-arrow.is-next { right: -8px; } }
+/* Keep brand logos within the white side of the opening screen. */
+@media (min-width: 781px) {
+  .xunan-intro .shape { left: 34%; clip-path: polygon(29% 0,100% 0,100% 100%,0 100%); }
+  .xunan-intro .brand-marquee { width: 49%; clip-path: none; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 88%, transparent 100%); }
+}
+@media (min-width: 1600px) {
+  .xunan-intro .shape { left: 31%; clip-path: polygon(24% 0,100% 0,100% 100%,0 100%); }
+  .xunan-intro .brand-marquee { width: 45%; }
+}
+.stock-carousel-frame { padding-inline: 46px; }
+.stock-carousel-arrow { top: 0; bottom: 10px; height: auto; width: 38px; border-radius: 8px; box-shadow: none; background: #faf4f4; }
+.stock-carousel-arrow.is-prev { left: 0; }
+.stock-carousel-arrow.is-next { right: 0; }
+.stock-catalog-footer { display: flex; justify-content: flex-end; margin-top: 20px; }
+.stock-catalog-link { text-decoration: none; }
+@media (min-width: 901px) {
+  main #about .about-copy { display: flex; flex-direction: column; align-self: stretch; }
+  main #about .about-copy h2 { margin-bottom: 30px; }
+  main #about .about-description { display: flex; flex-direction: column; justify-content: space-evenly; gap: 18px; flex: 1; }
+  main #about .about-description p { margin: 0; }
+  main #about .company-gallery { align-self: center; }
+}
+@media (max-width: 700px) {
+  .stock-carousel-frame { padding-inline: 30px; }
+  .stock-carousel-arrow { width: 25px; }
+  .stock-carousel-arrow.is-prev { left: 0; }
+  .stock-carousel-arrow.is-next { right: 0; }
+}
