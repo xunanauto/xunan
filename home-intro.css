@@ -189,11 +189,11 @@
 .xunan-intro .brand-marquee::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff,transparent 8%,transparent 92%,#fff)}
 .xunan-intro .brand-track{display:flex;width:max-content;animation:xunan-intro-brand-scroll 26s linear infinite}
 .xunan-intro .brand-row{display:flex;flex:none;gap:12px;padding:7px 6px;align-items:center}
-.xunan-intro .brand-mark{display:grid;place-items:center;flex:none;width:52px;height:40px;color:#89939f;background:transparent;border-radius:0}
-.xunan-intro .brand-mark svg{display:block;width:34px;height:34px}
+.xunan-intro .brand-mark{display:grid;place-items:center;flex:none;width:57px;height:44px;color:#89939f;background:transparent;border-radius:0}
+.xunan-intro .brand-mark svg{display:block;scale:1.12;width:34px;height:34px}
 @keyframes xunan-intro-brand-scroll{from{transform:translateX(-20%)}to{transform:translateX(0)}}
 @media(max-width:780px){.xunan-intro .brand-marquee{margin-bottom:16px}
-.xunan-intro .brand-mark{width:44px;height:34px}
+.xunan-intro .brand-mark{width:48px;height:38px}
 .xunan-intro .brand-mark svg{width:29px;height:29px}}
 @media(prefers-reduced-motion:reduce){.xunan-intro .brand-track{animation:none}}
 .xunan-intro .brand-marquee{
@@ -277,7 +277,7 @@ main #about.about-section {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: clamp(32px, 4vw, 72px);
 }
-main #about .about-description p {
+main #about .about-description p, #featured .section-heading .muted {
   max-width: none;
   margin: 0 0 16px;
   font-size: 17px;
@@ -289,7 +289,7 @@ main #about .about-description p:last-child { margin-bottom: 0; }
   main #about.about-section { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 700px) {
-  main #about .about-description p { font-size: 16px; line-height: 1.65; }
+  main #about .about-description p, #featured .section-heading .muted { font-size: 16px; line-height: 1.65; }
 }
 
 @media (min-width: 1000px) {
