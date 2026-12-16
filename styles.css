@@ -2211,8 +2211,9 @@ body :is(.button, button, input[type="submit"], [role="button"]):not(:disabled, 
 
 /* Vehicle details on the home page and in the catalog */
 .car-card a.button-outline[href^="vehicle.html"] {
-  color: #48515c;
-  background: rgb(104 116 130 / 12%);
+  color: #fff;
+  background: #e8a4af;
+  text-shadow: 0 1px 3px rgb(94 22 40 / 45%);
   border-color: transparent;
   box-shadow: none;
 }
