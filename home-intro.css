@@ -316,8 +316,8 @@ main #about.about-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08
 @media (prefers-reduced-motion: reduce) { .company-gallery-photo { transition: none; } }
 /* Compact, brighter company photographs. */
 .company-gallery { aspect-ratio: 16 / 9; }
-.company-gallery-photo { filter: brightness(1.13) saturate(1.12); }
-.company-gallery-photo[src*="departure"] { filter: brightness(1.03) saturate(1.04); }
+.company-gallery-photo { filter: brightness(1.19) contrast(1.03) saturate(1.16); }
+.company-gallery-photo[src*="departure"] { filter: brightness(1.09) contrast(1.03) saturate(1.09); }
 @media (min-width: 1600px) {
   .xunan-intro { max-width: 1920px; margin-inline: auto; }
   .xunan-intro .shape { left: 28%; clip-path: polygon(22% 0,100% 0,100% 100%,0 100%); }
@@ -357,8 +357,13 @@ main #about.about-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08
   .xunan-intro .shape { left: 31%; clip-path: polygon(24% 0,100% 0,100% 100%,0 100%); }
 
 }
-.stock-carousel-frame { padding-inline: clamp(52px, 4vw, 64px); }
-.stock-carousel-arrow { top: 9%; bottom: calc(9% + 10px); height: auto; width: clamp(30px, 2.2vw, 35px); border: 0; border-radius: 8px; box-shadow: none; background: #b80d19; color: white; padding: 0; font-size: 0; display: grid; place-items: center; }
+#featured.stock-carousel {
+  --arrow-width: clamp(35px, 2.5vw, 41px);
+  --side-space: calc(var(--arrow-width) + clamp(26px, 2vw, 36px));
+}
+#featured .section-heading, #featured .stock-carousel-frame { padding-inline: var(--side-space); }
+#featured .section-heading a { color: #b80d19; font-weight: 700; text-decoration: none; }
+.stock-carousel-arrow { top: 9%; bottom: calc(9% + 10px); height: auto; width: var(--arrow-width); border: 0; border-radius: 8px; box-shadow: none; background: #b80d19; color: white; padding: 0; font-size: 0; display: grid; place-items: center; }
 .stock-carousel-arrow.is-prev { left: 0; }
 .stock-carousel-arrow.is-next { right: 0; }
 @media (min-width: 901px) {
@@ -369,8 +374,7 @@ main #about.about-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08
   main #about .company-gallery { align-self: center; }
 }
 @media (max-width: 700px) {
-  .stock-carousel-frame { padding-inline: 36px; }
-  .stock-carousel-arrow { width: 25px; }
+  #featured.stock-carousel { --arrow-width: 29px; --side-space: 44px; }
   .stock-carousel-arrow.is-prev { left: 0; }
   .stock-carousel-arrow.is-next { right: 0; }
 }
