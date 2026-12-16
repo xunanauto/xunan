@@ -344,20 +344,21 @@ main #about.about-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08
 .stock-carousel-arrow { position: absolute; z-index: 3; top: 45%; width: 42px; height: 42px; border: 1px solid #e6d5d5; border-radius: 50%; background: #fff; color: #b80d19; font-size: 30px; line-height: 1; cursor: pointer; box-shadow: 0 3px 14px #0001; }
 .stock-carousel-arrow.is-prev { left: -18px; }
 .stock-carousel-arrow.is-next { right: -18px; }
-.stock-carousel-arrow:hover { background: #fff3f3; }
+.stock-carousel-arrow:hover { background: #d51927; }
 .stock-carousel-arrow:focus-visible { outline: 2px solid #b80d19; outline-offset: 3px; }
 @media (max-width: 700px) { .stock-carousel-arrow { width: 34px; height: 34px; font-size: 25px; } .stock-carousel-arrow.is-prev { left: -8px; } .stock-carousel-arrow.is-next { right: -8px; } }
 /* Keep brand logos within the white side of the opening screen. */
 @media (min-width: 781px) {
   .xunan-intro .shape { left: 34%; clip-path: polygon(29% 0,100% 0,100% 100%,0 100%); }
-  .xunan-intro .brand-marquee { width: 49%; clip-path: none; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 88%, transparent 100%); }
+  .xunan-intro .brand-marquee { width: 55%; clip-path: none; z-index: 0; }
+  .xunan-intro .shape { z-index: 1; }
 }
 @media (min-width: 1600px) {
   .xunan-intro .shape { left: 31%; clip-path: polygon(24% 0,100% 0,100% 100%,0 100%); }
-  .xunan-intro .brand-marquee { width: 45%; }
+
 }
-.stock-carousel-frame { padding-inline: 46px; }
-.stock-carousel-arrow { top: 0; bottom: 10px; height: auto; width: 38px; border-radius: 8px; box-shadow: none; background: #faf4f4; }
+.stock-carousel-frame { padding-inline: clamp(52px, 4vw, 64px); }
+.stock-carousel-arrow { top: 5%; bottom: calc(5% + 10px); height: auto; width: clamp(34px, 2.5vw, 40px); border: 0; border-radius: 8px; box-shadow: none; background: #b80d19; color: white; padding: 0; font-size: 0; display: grid; place-items: center; }
 .stock-carousel-arrow.is-prev { left: 0; }
 .stock-carousel-arrow.is-next { right: 0; }
 .stock-catalog-footer { display: flex; justify-content: flex-end; margin-top: 20px; }
@@ -370,8 +371,26 @@ main #about.about-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08
   main #about .company-gallery { align-self: center; }
 }
 @media (max-width: 700px) {
-  .stock-carousel-frame { padding-inline: 30px; }
+  .stock-carousel-frame { padding-inline: 36px; }
   .stock-carousel-arrow { width: 25px; }
   .stock-carousel-arrow.is-prev { left: 0; }
   .stock-carousel-arrow.is-next { right: 0; }
+}
+.stock-carousel-arrow::before {
+  content: ""; width: 10px; height: 10px;
+  border: solid currentColor; border-width: 0 3px 3px 0;
+  transform: translateX(20%) rotate(135deg);
+}
+.stock-carousel-arrow.is-next::before { transform: translateX(-20%) rotate(-45deg); }
+@media (min-width: 701px) {
+  .xunan-intro .actions { gap: clamp(10px, 1vw, 18px); }
+  .xunan-intro .actions .intro-button {
+    font-size: clamp(16px, 1.28vw, 20px);
+    min-height: clamp(56px, 4.5vw, 68px);
+    padding-inline: clamp(12px, calc(3vw - 12px), 40px);
+  }
+}
+@media (min-width: 781px) {
+  .xunan-intro { padding-top: max(115px, min(7vw, 125px)); }
+  .xunan-intro .brand-marquee { top: clamp(32px, 3.5vw, 62px); }
 }
