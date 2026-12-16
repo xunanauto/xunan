@@ -7,7 +7,7 @@
 .xunan-intro{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(125deg,#fff 40%,#f1f2f4);min-height:clamp(540px,43vw,800px);display:flex;align-items:center;padding:clamp(52px,7vw,125px) var(--gutter)}
 .xunan-intro .copy{position:relative;z-index:2;width:56%}
 .xunan-intro h1,.xunan-intro p{margin:0}
-.xunan-intro h1{font-size:clamp(41px,5.1vw,93px);line-height:.98;letter-spacing:-.063em;font-weight:900}
+.xunan-intro h1{font-size:clamp(41px,5.1vw,93px);line-height:.98;letter-spacing:-.041em;font-weight:900}
 .xunan-intro .lead{font-size:clamp(16px,1.45vw,24px);font-weight:500;-webkit-text-stroke:.16px currentColor;line-height:1.45;margin:25px 0 32px}
 .xunan-intro .actions{display:flex;gap:12px;flex-wrap:wrap}
 .xunan-intro .shape{position:absolute;background:linear-gradient(125deg,#d2090c,var(--deep));inset:9% 0 18% 54%;clip-path:polygon(39% 0,100% 0,100% 100%,0 100%)}
@@ -322,7 +322,7 @@ main #about.about-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08
   .xunan-intro { max-width: 1920px; margin-inline: auto; }
   .xunan-intro .shape { left: 28%; clip-path: polygon(22% 0,100% 0,100% 100%,0 100%); }
 }
-#featured.stock-carousel { padding-block: 36px 56px; }
+#featured.stock-carousel { padding-block: 14px 56px; }
 #featured.stock-carousel .featured-grid { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 10px; }
 #featured.stock-carousel .featured-grid::-webkit-scrollbar { display: none; }
 #featured.stock-carousel .car-card { flex: 0 0 calc((100% - 40px) / 3); min-width: 0; scroll-snap-align: start; }
@@ -338,7 +338,7 @@ main #about.about-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08
   #featured.stock-carousel .car-image { height: 190px; min-height: 190px; flex-basis: 190px; }
 }#featured.stock-carousel { min-width: 0; overflow: hidden; }
 #featured.stock-carousel .featured-grid { width: 100%; max-width: 100%; min-width: 0; }
-#featured.stock-carousel { width: min(1540px, 94%); overflow: visible; }
+#featured.stock-carousel { width: min(1640px, 96%); overflow: visible; }
 .stock-carousel-frame { position: relative; min-width: 0; }
 #featured.stock-carousel .featured-grid { scroll-snap-type: none; scroll-behavior: auto; }
 .stock-carousel-arrow { position: absolute; z-index: 3; top: 45%; width: 42px; height: 42px; border: 1px solid #e6d5d5; border-radius: 50%; background: #fff; color: #b80d19; font-size: 30px; line-height: 1; cursor: pointer; box-shadow: 0 3px 14px #0001; }
@@ -358,11 +358,9 @@ main #about.about-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08
 
 }
 .stock-carousel-frame { padding-inline: clamp(52px, 4vw, 64px); }
-.stock-carousel-arrow { top: 5%; bottom: calc(5% + 10px); height: auto; width: clamp(34px, 2.5vw, 40px); border: 0; border-radius: 8px; box-shadow: none; background: #b80d19; color: white; padding: 0; font-size: 0; display: grid; place-items: center; }
+.stock-carousel-arrow { top: 9%; bottom: calc(9% + 10px); height: auto; width: clamp(30px, 2.2vw, 35px); border: 0; border-radius: 8px; box-shadow: none; background: #b80d19; color: white; padding: 0; font-size: 0; display: grid; place-items: center; }
 .stock-carousel-arrow.is-prev { left: 0; }
 .stock-carousel-arrow.is-next { right: 0; }
-.stock-catalog-footer { display: flex; justify-content: flex-end; margin-top: 20px; }
-.stock-catalog-link { text-decoration: none; }
 @media (min-width: 901px) {
   main #about .about-copy { display: flex; flex-direction: column; align-self: stretch; }
   main #about .about-copy h2 { margin-bottom: 30px; }
@@ -377,11 +375,11 @@ main #about.about-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08
   .stock-carousel-arrow.is-next { right: 0; }
 }
 .stock-carousel-arrow::before {
-  content: ""; width: 10px; height: 10px;
+  content: ""; position: absolute; top: 50%; left: 50%; width: 10px; height: 10px;
   border: solid currentColor; border-width: 0 3px 3px 0;
-  transform: translateX(20%) rotate(135deg);
+  transform: translate(-32%, -50%) rotate(135deg);
 }
-.stock-carousel-arrow.is-next::before { transform: translateX(-20%) rotate(-45deg); }
+.stock-carousel-arrow.is-next::before { transform: translate(-68%, -50%) rotate(-45deg); }
 @media (min-width: 701px) {
   .xunan-intro .actions { gap: clamp(10px, 1vw, 18px); }
   .xunan-intro .actions .intro-button {

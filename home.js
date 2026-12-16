@@ -14,14 +14,6 @@ function setupFeaturedCarousel() {
   const section = featured.closest('#featured');
   section.classList.add('stock-carousel');
   renderFeatured(window.XUNAN_RATE);
-  const catalogCard = document.createElement('a');
-  catalogCard.className = 'stock-catalog-link button';
-  catalogCard.href = 'catalog.html';
-  catalogCard.textContent = 'Перейти в каталог →';
-  const catalogFooter = document.createElement('div');
-  catalogFooter.className = 'stock-catalog-footer';
-  catalogFooter.append(catalogCard);
-  section.append(catalogFooter);
   const originals = [...featured.children];
   originals.forEach(card => {
     const clone = card.cloneNode(true);
@@ -41,7 +33,7 @@ function setupFeaturedCarousel() {
     const delta = Math.min(time - (previous || time), 50);
     previous = time;
     if (visible && !document.hidden && !motion.matches && !dragging && time > resumeAt &&
-        !viewport.matches(':hover') && !viewport.contains(document.activeElement)) {
+        !viewport.querySelector(':focus-visible')) {
       position += delta * .026;
       const cycle = cycleWidth();
       if (cycle > 0) { position %= cycle; featured.scrollLeft = position; }
@@ -49,10 +41,10 @@ function setupFeaturedCarousel() {
     else { position = featured.scrollLeft; }
     frame = requestAnimationFrame(animate);
   }
-  for (const [direction, label, icon] of [[-1,'Предыдущие автомобили','‹'],[1,'Следующие автомобили','›']]) {
+  for (const [direction, label] of [[-1,'Предыдущие автомобили'],[1,'Следующие автомобили']]) {
     const button = document.createElement('button');
     button.className = 'stock-carousel-arrow ' + (direction < 0 ? 'is-prev' : 'is-next');
-    button.type = 'button'; button.setAttribute('aria-label', label); button.textContent = icon;
+    button.type = 'button'; button.setAttribute('aria-label', label);
     button.onclick = () => {
       const cycle = cycleWidth();
       if (direction < 0 && featured.scrollLeft < 1) featured.scrollLeft = cycle;
@@ -64,7 +56,7 @@ function setupFeaturedCarousel() {
   featured.tabIndex = 0;
   featured.setAttribute('aria-label','Шесть автомобилей с самой низкой ценой');
   featured.addEventListener('pointerdown', () => dragging = true);
-  window.addEventListener('pointerup', () => { dragging = false; resumeAt = performance.now() + 2000; });
+  window.addEventListener('pointerup', () => { if (!dragging) return; dragging = false; resumeAt = performance.now() + 2000; });
   window.addEventListener('pointercancel', () => dragging = false);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, {threshold: .1}).observe(featured);
   frame = requestAnimationFrame(animate);

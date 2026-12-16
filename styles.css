@@ -2182,3 +2182,29 @@ footer .footer-requisites a[x-apple-data-detectors] {
 .car-grid .car-card, .featured-grid .car-card {
   min-height: 0;
 }
+
+/* Shared button feedback. Keep existing positioning transforms intact. */
+body :is(.button, button, input[type="submit"], [role="button"]):not(:disabled, [aria-disabled="true"], .intro-button) {
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .25s ease, color .2s ease, translate .2s ease;
+}
+@media (hover: hover) {
+  body :is(.button, button, input[type="submit"], [role="button"]):not(:disabled, [aria-disabled="true"], .intro-button):hover {
+    background-color: #d51927 !important;
+    border-color: #d51927 !important;
+    color: #fff !important;
+    box-shadow: 0 0 15px #d5192755 !important;
+    filter: none;
+    translate: 0 -2px;
+  }
+}
+body :is(.button, button, input[type="submit"], [role="button"]):not(:disabled, [aria-disabled="true"], .intro-button):active {
+  background-color: #b80d19 !important;
+  color: #fff !important;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  body :is(.button, button, input[type="submit"], [role="button"]):not(.intro-button) {
+    transition: none !important;
+    translate: none !important;
+  }
+}
