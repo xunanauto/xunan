@@ -278,7 +278,7 @@ main #about.about-section, main #process > .section-wrap, main > .section-wrap.o
 }
 main #about.about-section {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: clamp(32px, 4vw, 72px);
+  gap: clamp(52px, 5.5vw, 100px);
 }
 main #about .about-description p, #featured .section-heading .muted {
   max-width: none;
