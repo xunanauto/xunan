@@ -2216,3 +2216,5 @@ body :is(.button, button, input[type="submit"], [role="button"]):not(:disabled, 
 .car-card a.button-outline[href^="vehicle.html"]:is(:hover,:focus-visible,:active){
   background:#d51927;color:white;border-color:#d51927
 }
+
+header.topbar > .brand > .brand-logo { translate: 6px 0; }
