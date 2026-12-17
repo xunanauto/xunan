@@ -15,6 +15,7 @@ function setupFeaturedCarousel() {
   section.classList.add('stock-carousel');
   renderFeatured(window.XUNAN_RATE);
   const originals = [...featured.children];
+  if (originals.length < 2) return;
   originals.forEach(card => {
     const clone = card.cloneNode(true);
     clone.setAttribute('aria-hidden', 'true');
@@ -29,7 +30,12 @@ function setupFeaturedCarousel() {
   let visible = false, dragging = false, previous = 0, position = 0, resumeAt = 0, frame;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const cycleWidth = () => featured.children[originals.length].offsetLeft - featured.firstElementChild.offsetLeft;
-  let nextSlide = 0;
+  let nextSlide = 0, pointer = null, suppressClick = false;
+  function pauseAutoplay() {
+    const now = performance.now();
+    resumeAt = now + 2500;
+    nextSlide = now + 4800;
+  }
   const step = () => featured.children[1].offsetLeft - featured.children[0].offsetLeft;
   function slide(direction) {
     const cycle = cycleWidth(), width = step();
@@ -40,7 +46,7 @@ function setupFeaturedCarousel() {
       featured.scrollLeft = current * width;
     }
     featured.scrollTo({left: (current + direction) * width, behavior: motion.matches ? 'instant' : 'smooth'});
-    nextSlide = performance.now() + 4800;
+    pauseAutoplay();
   }
   function animate(time) {
     const delta = Math.min(time - (previous || time), 50);
@@ -63,13 +69,7 @@ function setupFeaturedCarousel() {
     const button = document.createElement('button');
     button.className = 'stock-carousel-arrow ' + (direction < 0 ? 'is-prev' : 'is-next');
     button.type = 'button'; button.setAttribute('aria-label', label);
-    button.onclick = () => {
-      if (mobileHomepage.matches) return slide(direction);
-      const cycle = cycleWidth();
-      if (direction < 0 && featured.scrollLeft < 1) featured.scrollLeft = cycle;
-      featured.scrollBy({left: direction * (featured.firstElementChild.getBoundingClientRect().width + 20), behavior: motion.matches ? 'instant' : 'smooth'});
-      resumeAt = performance.now() + 2000;
-    };
+    button.onclick = () => slide(direction);
     viewport.append(button);
   }
   featured.addEventListener('scroll', () => {
@@ -77,9 +77,62 @@ function setupFeaturedCarousel() {
   }, {passive:true});
   featured.tabIndex = 0;
   featured.setAttribute('aria-label','Шесть автомобилей с самой низкой ценой');
-  featured.addEventListener('pointerdown', () => dragging = true);
-  window.addEventListener('pointerup', () => { if (!dragging) return; dragging = false; resumeAt = performance.now() + 2000; });
-  window.addEventListener('pointercancel', () => dragging = false);
+  featured.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    slide(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  featured.addEventListener('wheel', event => {
+    if (event.ctrlKey || (!event.deltaX && !event.shiftKey)) return;
+    pauseAutoplay();
+    if (event.shiftKey && !event.deltaX && event.deltaY) {
+      event.preventDefault();
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? featured.clientWidth : 1;
+      featured.scrollLeft += event.deltaY * unit;
+    }
+  }, {passive:false});
+  featured.addEventListener('dragstart', event => event.preventDefault());
+  featured.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    suppressClick = false;
+    dragging = true;
+    pauseAutoplay();
+    pointer = {id:event.pointerId, type:event.pointerType, x:event.clientX, left:featured.scrollLeft};
+    featured.scrollTo({left:pointer.left, behavior:'instant'});
+  });
+  window.addEventListener('pointermove', event => {
+    if (pointer?.id !== event.pointerId || pointer.type !== 'mouse') return;
+    const distance = event.clientX - pointer.x;
+    if (!suppressClick && Math.abs(distance) < 6) return;
+    if (!suppressClick) {
+      suppressClick = true;
+      featured.setPointerCapture(event.pointerId);
+      featured.style.userSelect = 'none';
+      featured.style.cursor = 'grabbing';
+      featured.style.scrollSnapType = 'none';
+      window.getSelection()?.removeAllRanges();
+    }
+    const cycle = cycleWidth();
+    if (cycle > 0) featured.scrollLeft = ((pointer.left - distance) % cycle + cycle) % cycle;
+  });
+  function finishPointer(event) {
+    if (pointer?.id !== event.pointerId) return;
+    pointer = null;
+    dragging = false;
+    pauseAutoplay();
+    featured.style.removeProperty('user-select');
+    featured.style.removeProperty('cursor');
+    featured.style.removeProperty('scroll-snap-type');
+    if (suppressClick) setTimeout(() => { suppressClick = false; }, 0);
+  }
+  window.addEventListener('pointerup', finishPointer);
+  window.addEventListener('pointercancel', finishPointer);
+  featured.addEventListener('lostpointercapture', finishPointer);
+  featured.addEventListener('click', event => {
+    if (!suppressClick) return;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, {threshold: .1}).observe(featured);
   frame = requestAnimationFrame(animate);
   window.addEventListener('pagehide', () => cancelAnimationFrame(frame), {once:true});
