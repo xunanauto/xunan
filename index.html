@@ -282,7 +282,40 @@ details.quick-contact > summary {
 #reviews .review-grid > .review-text { grid-column: 1 / -1; }
 #reviews .review-grid > .review-featured { grid-column: span 3; }
 #reviews .review-single { grid-template-columns: minmax(0, 1fr); }
-#reviews .review-single a { aspect-ratio: 3 / 2; }
+#reviews .review-single a {
+  width: min(100%, 480px);
+  aspect-ratio: 16 / 9;
+  justify-self: center;
+}
+#reviews .review-dialog {
+  box-sizing: border-box;
+  width: min(1050px, 94vw);
+  background: #fff;
+}
+#reviews .review-dialog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+}
+#reviews .review-dialog img {
+  width: 100%;
+  max-height: 88vh;
+  object-fit: contain;
+}
+#reviews .review-dialog-quote {
+  margin: 0;
+  padding: 58px 24px 24px;
+  color: #394352;
+  line-height: 1.6;
+}
+#reviews .review-dialog-quote p { margin: 0; }
+#reviews .review-dialog-quote p + p { margin-top: .75em; }
+#reviews .review-dialog button { z-index: 1; }
+@media (max-width: 650px) {
+  #reviews .review-dialog-layout { grid-template-columns: minmax(0, 1fr); }
+  #reviews .review-dialog img { max-height: 55vh; }
+  #reviews .review-dialog-quote { padding: 20px; }
+}
 #reviews .review-single img { object-position: center 57%; }
 #reviews .review-single img[src$="/toyota-camry.jpg"] { object-position: center 52%; }
 #reviews .review-featured blockquote p { margin: 0; }
@@ -444,21 +477,35 @@ details.quick-contact > summary {
 <blockquote><p>Огромное спасибо команде «СюнаньАвтоИмпорт» за оперативную работу🚙👍Заказывал у ребят новую «Toyota Camry». Привезли в указанные и оговоренные сроки доставкой до Москвы. От звонка до приезда в салон всё прошло быстро и без переживаний. Данил помог подобрать машину, мы всё посчитали, сделали конвертацию и определились. Цены понятные, никто не торопил, атмосфера в салоне дружелюбная. Весь процесс покупки нового автомобиля прошёл максимально комфортно, прозрачно и быстро. Я остался доволен покупкой и дружелюбной командой. Так держать, ребята!!! Желаю двигаться в том же направлении👍👍👍Однозначно, буду рекомендовать своим друзьям и знакомым.🤝🤝🤝</p></blockquote>
 </article>
 </div>
-<dialog aria-label="Фотография автомобиля клиента"><button type="button" aria-label="Закрыть фотографию">×</button><img alt=""></dialog>
+<dialog class="review-dialog" aria-label="Фото и отзыв клиента">
+  <button type="button" aria-label="Закрыть фото и отзыв">×</button>
+  <div class="review-dialog-layout">
+    <img alt="">
+    <blockquote class="review-dialog-quote"></blockquote>
+  </div>
+</dialog>
 </section>
 <script>
 {
  const modal=document.querySelector('#reviews dialog');
  if(modal && modal.showModal){
   const photo=modal.querySelector('img');
+  const quote=modal.querySelector('.review-dialog-quote');
+  const close=modal.querySelector('button');
   document.querySelectorAll('.review-pair a').forEach(link=>link.addEventListener('click',event=>{
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
     photo.src=link.href;
     photo.alt=link.querySelector('img').alt;
+    const review=link.closest('article').querySelector('blockquote');
+    quote.replaceChildren(...review.cloneNode(true).childNodes);
     modal.showModal();
+    modal.scrollTop=0;
   }));
-  modal.addEventListener('click',()=>modal.close());
+  close.addEventListener('click',()=>modal.close());
+  modal.addEventListener('click',event=>{
+    if(event.target===modal || event.target===photo) modal.close();
+  });
  }
 }
 </script>
