@@ -17,7 +17,7 @@
   function schedule() {
     clearTimeout(timer);
     if (paused || !visible || document.hidden || gallery.matches(':hover') || gallery.contains(document.activeElement)) return;
-    timer = setTimeout(() => { show((active + 1) % photos.length); schedule(); }, 3500);
+    timer = setTimeout(() => { show((active + 1) % photos.length); schedule(); }, 4500);
   }
   function updatePause() {
     pause.textContent = paused ? 'Продолжить' : 'Пауза';
