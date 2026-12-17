@@ -288,6 +288,19 @@ details.quick-contact > summary {
     inset-block-start: 16px;
   }
 }
+@media (min-width: 781px) {
+  .xunan-intro .shape {
+    background: linear-gradient(180deg, #b9090d 0%, #b9090d 70%, #91070b 100%);
+  }
+  .xunan-intro .car--front::before {
+    left: 7%;
+    right: 4%;
+    background: radial-gradient(ellipse at center, #141416d9 0%, #1414168c 36%, transparent 73%);
+  }
+  .xunan-intro .car--front::after {
+    mask-image: linear-gradient(to bottom, #000 96%, transparent 100%);
+  }
+}
 #reviews .review-grid > .review-text { grid-column: 1 / -1; }
 #reviews .review-grid > .review-featured { grid-column: span 3; }
 #reviews .review-single { grid-template-columns: minmax(0, 1fr); }
