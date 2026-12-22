@@ -430,5 +430,27 @@ window.XUNAN_CARS = [
     "power": "115PS",
     "bodyNumber": "083744",
     "url": "catalog/kia-k3-2022/"
+  },
+  {
+    "id": 24,
+    "title": "Nissan X-Trail 2025",
+    "make": "Nissan",
+    "model": "X-Trail",
+    "trim": "Honor 2.0L 4WD Leading Edition",
+    "sourceTrim": "Nissan X-Trail 2025 Honor 2.0L 4WD Leading Edition",
+    "color": "белый",
+    "release": "2025",
+    "year": 2025,
+    "mileage": null,
+    "condition": "Новый автомобиль",
+    "priceCNY": 184000,
+    "priceNote": "Предварительная цена с доставкой до Новосибирска — 184 000 ¥. Таможенная пошлина и утилизационный сбор оплачиваются отдельно на таможне в Новосибирске. Комиссия за услуги компании — 50 000 ₽.",
+    "engine": "2,0 л",
+    "power": "140 л. с. (103 кВт)",
+    "drive": "Полный",
+    "keys": 2,
+    "photoCount": 19,
+    "photoExtension": "webp",
+    "url": "catalog/nissan-x-trail-2025/"
   }
 ];

@@ -40,19 +40,69 @@ Object.assign(details,{
 20:{engine:'1.5L, 112 л.с., атмосферный',transmission:'Вариатор CVT, передний привод',equipment:['Toyota Yaris L Luxury Plus','Bluetooth, электростеклоподъёмники, центральный замок','LED-дневные огни, кондиционер'],safety:['ABS/EBD/BA, ESP, TPMS, ISOFIX','Система помощи при старте в гору'],condition:'Белый цвет, пробег 79 000 км, оригинальная окраска.',description:'Toyota Yaris L 2022 года выпуска. Модель с атмосферным двигателем 1,5 л и вариатором для повседневных поездок. Есть кондиционер, Bluetooth и электростеклоподъёмники.'},
 21:{engine:'1.2T 9NR-TS, 116 л.с.',transmission:'Вариатор CVT с имитацией 10 передач',equipment:['Toyota Levin 185T Luxury Edition','Панорамный люк, автоматический климат-контроль','CarPlay/CarLife, камера заднего вида и парктроники'],safety:['Toyota Safety Sense: адаптивный круиз-контроль и помощь в полосе (по описанию)','6 подушек, ESP, ABS/EBD, ISOFIX'],condition:'Белый цвет, пробег 30 000 км; ремонтировались левая передняя дверь и крыло.',description:'Toyota Levin 2023 года выпуска. Седан с турбомотором 1,2 л и вариатором. В салоне есть автоматический климат-контроль и панорамный люк, при парковке помогают камера и датчики.'},
 22:{engine:'2.0L атмосферный, 158 л.с., 202 Н·м',transmission:'6-ступенчатая автоматическая коробка',equipment:['Mazda CX-30 Automatic Elegant','Двухзонный климат-контроль, бесключевой доступ и запуск','Экран 8,8″, люк, беспроводная зарядка'],safety:['7 подушек; ESP; адаптивный круиз-контроль','Контроль полосы и интеллектуальное торможение (по описанию)'],condition:'Синий цвет, пробег 29 000 км, оригинальная краска.',description:'Mazda CX-30 2022 года выпуска. Компактный кроссовер с атмосферным двигателем 2,0 л и шестиступенчатым автоматом. Есть бесключевой доступ, двухзонный климат-контроль и беспроводная зарядка.'},
-23:{engine:'1.5L G4FL, 115 л.с.',transmission:'Вариатор CVT, передний привод',equipment:['Kia K3 1.5L CVT Fashion Edition','10,25″ сенсорный экран, цифровая приборная панель','Люк, автоматический климат-контроль, LED-оптика'],safety:['ESP, TPMS, ISOFIX, камера и задние датчики парковки','Фронтальные и передние боковые подушки'],condition:'Белый цвет, пробег 53 000 км; ремонтировались правое переднее крыло и крышка багажника.',description:'Kia K3 2022 года выпуска. Седан с двигателем 1,5 л и вариатором. В оснащении — сенсорный экран 10,25″, цифровая приборная панель, люк и автоматический климат-контроль.'}
+23:{engine:'1.5L G4FL, 115 л.с.',transmission:'Вариатор CVT, передний привод',equipment:['Kia K3 1.5L CVT Fashion Edition','10,25″ сенсорный экран, цифровая приборная панель','Люк, автоматический климат-контроль, LED-оптика'],safety:['ESP, TPMS, ISOFIX, камера и задние датчики парковки','Фронтальные и передние боковые подушки'],condition:'Белый цвет, пробег 53 000 км; ремонтировались правое переднее крыло и крышка багажника.',description:'Kia K3 2022 года выпуска. Седан с двигателем 1,5 л и вариатором. В оснащении — сенсорный экран 10,25″, цифровая приборная панель, люк и автоматический климат-контроль.'},
+24:{
+  "engine": "MR20, 2,0 л, атмосферный, рядный 4-цилиндровый, 140 л. с. (103 кВт)",
+  "transmission": "Вариатор CVT с имитацией 7 передач",
+  "equipment": [
+    "Светодиодные фары ближнего и дальнего света и дневные ходовые огни",
+    "Автоматическое включение и задержка выключения фар",
+    "Панорамная крыша с открывающимся люком",
+    "17-дюймовые легкосплавные диски",
+    "Рейлинги на крыше",
+    "Электрорегулировка и электроскладывание боковых зеркал",
+    "Задний стеклоочиститель",
+    "Регулировка частоты работы стеклоочистителей в зависимости от скорости движения",
+    "Цветной дисплей приборной панели 5″",
+    "Центральный мультимедийный экран 12,3″",
+    "Система Nissan Connect и GPS-навигация",
+    "Поддержка HUAWEI HiCar и Carlink",
+    "Голосовое управление мультимедиа, навигацией, телефоном и климат-контролем",
+    "Дистанционный запуск двигателя и удалённое управление",
+    "Сиденья из экокожи",
+    "Электрорегулировка водительского и переднего пассажирского сидений",
+    "Поясничная поддержка водительского сиденья",
+    "Двухзонный автоматический климат-контроль",
+    "Дефлекторы обдува для задних пассажиров",
+    "Фильтрация воздуха PM2.5",
+    "Кожаный мультифункциональный руль",
+    "Электронный стояночный тормоз",
+    "Поднятие и опускание всех стёкол одним нажатием"
+  ],
+  "safety": [
+    "ABS — антиблокировочная система",
+    "EBD — распределение тормозных усилий",
+    "ESP — система курсовой устойчивости",
+    "Контроль давления в шинах",
+    "Помощь при перестроении",
+    "Предупреждение о выходе из полосы движения",
+    "Предупреждение о фронтальном столкновении",
+    "Подушки безопасности водителя и переднего пассажира",
+    "Передние боковые подушки безопасности",
+    "Крепления детских кресел ISOFIX",
+    "Камеры кругового обзора 360°",
+    "Круиз-контроль",
+    "Система помощи при подъёме",
+    "Предупреждение о приближающихся объектах при движении задним ходом"
+  ],
+  "condition": "Новый автомобиль 2025 года выпуска. Цвет белый. В комплекте два ключа.",
+  "description": "Новый белый Nissan X-Trail 2025 в комплектации Honor Leading Edition с полным приводом 4WD. Передняя подвеска независимая McPherson, задняя — независимая многорычажная. Рулевое управление с электроусилителем."
+}
 });
 const d=details[id]||{engine:`${car.engine}${car.power?`, ${car.power}`:''}`,transmission:'Уточняется по данным автомобиля',equipment:[car.sourceTrim,`Цвет: ${car.color}`,`Пробег: ${fmt(car.mileage)} км`,`Двигатель: ${car.engine} · ${car.power}`],safety:['Проверенные данные и документы предоставляются до согласования покупки.'],condition:car.condition||'Сведения о состоянии уточняются по результатам осмотра.',description:`${car.title}. Двигатель: ${car.engine}. Пробег: ${fmt(car.mileage)} км.`};
-$('#carTitle').textContent=car.title;$('#crumbTitle').textContent=car.title;$('#carTrim').textContent=car.trim;$('#carMeta').textContent=`${car.color}　·　${car.release}　·　${fmt(car.mileage)} км　·　${car.engine}　·　Передний привод`;
-$('#carPrice').textContent=`${fmt(car.priceCNY)} ¥`;$('#calcLink').href=`calculator.html?id=${id}`;$('#carRub').textContent=formatCnyRubPrice(car.priceCNY, window.XUNAN_RATE.value, '*');
-const specs=[['Номер кузова',car.bodyNumber||'Уточняется'],['Дата выпуска',car.release],['Двигатель',d.engine],['Коробка передач',d.transmission],['Привод','Передний'],['Цвет',car.color],['Пробег',`${fmt(car.mileage)} км`],['Состояние',car.condition||'Уточняется']];$('#carSpecs').innerHTML=specs.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');
+const drive = car.drive ?? 'Передний';
+const mileage = car.mileage == null ? 'Пробег уточняется' : `${fmt(car.mileage)} км`;
+$('#carTitle').textContent=car.title;$('#crumbTitle').textContent=car.title;$('#carTrim').textContent=car.trim;$('#carMeta').textContent=`${car.color}　·　${car.release}　·　${mileage}　·　${car.engine}　·　${drive} привод`;
+$('#carPrice').textContent=`${fmt(car.priceCNY)} ¥`;if (!car.priceNote) $('#calcLink').href=`calculator.html?id=${id}`;$('#carRub').textContent=formatCnyRubPrice(car.priceCNY, window.XUNAN_RATE.value, '*');
+const specs=[['Номер кузова',car.bodyNumber||'Уточняется'],['Дата выпуска',car.release],['Двигатель',d.engine],['Коробка передач',d.transmission],['Привод',drive],['Цвет',car.color],['Пробег',mileage],['Состояние',car.condition||'Уточняется']];if (car.keys != null) specs.push(['Количество ключей', car.keys]);
+$('#carSpecs').innerHTML=specs.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');
 const panel=$('#detailPanel');function showTab(tab){const title={equipment:'Комплектация',safety:'Безопасность',condition:'Состояние',description:'Описание'}[tab];panel.innerHTML=`<h3>${title}</h3>`;if(tab==='equipment'||tab==='safety'){const entries=(d[tab]||[]).flatMap(item=>String(item).split(/[;；]\s*/)).map(item=>item.trim().replace(/[.!?…]+$/,'')).filter(Boolean);panel.insertAdjacentHTML('beforeend',`<ul class="clean-feature-list">${entries.map(item=>{const text=item.charAt(0).toLocaleUpperCase('ru-RU')+item.slice(1);return `<li>${text}</li>`}).join('')}</ul>`) }else panel.insertAdjacentHTML('beforeend',`<p>${d[tab]||''}</p>`)}
 document.querySelectorAll('#detailTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#detailTabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');showTab(b.dataset.tab)});showTab('description');
 
 let photo=1;
-const photoCount=({0:19,1:19,2:19,3:19,4:19,5:19,6:18,7:19,8:19,9:19,10:19,11:19,12:19,13:19,14:19,15:19,16:19,17:19,18:19,19:19,20:19,21:19,22:19,23:19})[Number(car.id)]||22;
+const photoCount=car.photoCount ?? (({0:19,1:19,2:19,3:19,4:19,5:19,6:18,7:19,8:19,9:19,10:19,11:19,12:19,13:19,14:19,15:19,16:19,17:19,18:19,19:19,20:19,21:19,22:19,23:19})[Number(car.id)]||22);
 const stage=$('#galleryStage'),main=$('#mainPhoto'),placeholder=$('#photoPlaceholder'),counter=$('#photoCounter'),lightbox=$('#lightbox'),big=$('#lightboxPhoto'),bigPlaceholder=$('#lightboxPlaceholder');
-const photoPath=n=>`assets/cars/${car.id}/${String(n).padStart(2,'0')}.jpg`;
+const photoPath=n=>`assets/cars/${car.id}/${String(n).padStart(2,'0')}.${car.photoExtension ?? 'jpg'}`;
 
 function setPhoto(n){
   photo=((n-1)%photoCount+photoCount)%photoCount+1;
@@ -159,6 +209,10 @@ callbackFrame.src = callbackUrl.href;
 callbackUrl.searchParams.delete("iframe");
 document.querySelector("#callbackFormLink").href = callbackUrl.href;
 
+if (car.priceNote) $('#calcLink').addEventListener('click', event => {
+  event.preventDefault();
+  contactDialog.showModal();
+});
 document.querySelector("#contactNow").addEventListener("click",()=>contactDialog.showModal());
 document.querySelector("#requestCallback").addEventListener("click",()=>{
   callbackDialog.showModal();

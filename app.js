@@ -20,7 +20,7 @@ if (grid) {
     const query = $('#search').value.toLowerCase();
     let list = cars.filter(car => {
       const fuel = 'Бензин';
-      const drive = 'Передний';
+      const drive = car.drive ?? 'Передний';
       return (!brand.value || car.make === brand.value)
         && (!query || `${car.title} ${car.trim}`.toLowerCase().includes(query))
         && (!$('#fuelFilter').value || fuel === $('#fuelFilter').value)
@@ -37,7 +37,7 @@ if (grid) {
     if (sort === 'new') list.sort((a, b) => (b.year || 0) - (a.year || 0));
     $('#resultCount').textContent = `Найдено: ${list.length} автомобилей из ${cars.length}`;
     const rate = window.XUNAN_RATE.value;
-    grid.innerHTML = list.map((car, index) => `<article class="car-card"><div class="car-image"><img src="assets/cars/${car.id}/cover-640.webp" alt="${car.title}, внешний вид" ${index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}></div><div class="car-content"><h3>${car.title}</h3><div class="car-trim">${normalizeEngineLabel(car.trim)}</div><div class="car-meta">${car.color}　·　${fmt(car.mileage)} км　·　${normalizeEngineLabel(car.engine)}</div><strong class="car-price">${fmt(car.priceCNY)} ¥</strong><small class="rub-price" data-price-cny="${car.priceCNY}">${formatCnyRubPrice(car.priceCNY, rate, '*')}</small><a class="button button-outline" href="${car.url}">Подробнее</a></div></article>`).join('') || '<p class="muted">По выбранным условиям автомобили не найдены.</p>';
+    grid.innerHTML = list.map((car, index) => `<article class="car-card"><div class="car-image"><img src="assets/cars/${car.id}/cover-640.webp" alt="${car.title}, внешний вид" ${index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}></div><div class="car-content"><h3>${car.title}</h3><div class="car-trim">${normalizeEngineLabel(car.trim)}</div><div class="car-meta">${car.color}　·　${car.mileage == null ? car.condition : `${fmt(car.mileage)} км`}　·　${normalizeEngineLabel(car.engine)}</div><strong class="car-price">${car.priceNote ? '≈ ' : ''}${fmt(car.priceCNY)} ¥</strong><small class="rub-price" data-price-cny="${car.priceCNY}">${formatCnyRubPrice(car.priceCNY, rate, '*')}</small><a class="button button-outline" href="${car.url}">Подробнее</a></div></article>`).join('') || '<p class="muted">По выбранным условиям автомобили не найдены.</p>';
     grid.querySelectorAll('.car-image img').forEach(img => {
       img.onerror = () => {
         const placeholder = document.createElement('span');
