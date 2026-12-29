@@ -9,11 +9,16 @@ const validCnyValue = value => Number.isFinite(value) && value > 0;
 const validCnyDate = date => typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date);
 const todayCnyDate = () => cnyDateFormat.format(new Date()).split('.').reverse().join('-');
 
+// Store the unadjusted feed value so cached and fresh rates use the same markup.
+function withYuanMarkup(raw) {
+  return { ...raw, value: Number((raw.value + 0.14).toFixed(4)) };
+}
+
 function readCnyRate() {
   try {
     const saved = JSON.parse(localStorage.getItem(cnyStorageKey));
     if (validCnyValue(saved?.value) && validCnyDate(saved.sourceDate)
-      && saved.sourceDate <= todayCnyDate()) return saved;
+      && saved.sourceDate <= todayCnyDate()) return withYuanMarkup(saved);
   } catch {
     // Browser storage may be unavailable.
   }
@@ -24,11 +29,11 @@ window.XUNAN_RATE = readCnyRate();
 
 function formatCnyRubPrice(priceCny, rate, suffix = '') {
   if (!validCnyValue(rate)) return '';
-  return `≈ ${Math.round(priceCny * rate).toLocaleString('ru-RU')} ₽ по курсу ЦБ${suffix}`;
+  return `≈ ${Math.round(priceCny * rate).toLocaleString('ru-RU')} ₽${suffix}`;
 }
 
 function paintCnyRate() {
-  const { value } = window.XUNAN_RATE;
+  const { value, sourceDate } = window.XUNAN_RATE;
   const available = validCnyValue(value);
   document.querySelectorAll('#cnyRate').forEach(el => {
     const bar = el.closest('.currency-bar');
@@ -38,7 +43,7 @@ function paintCnyRate() {
       : '';
   });
   document.querySelectorAll('#cnyRateDate').forEach(el => {
-    el.textContent = available ? 'ЦБ РФ · на ' + cnyDateFormat.format(new Date()) : '';
+    el.textContent = available ? 'на ' + sourceDate.split('-').reverse().join('.') : '';
   });
 }
 
@@ -68,13 +73,10 @@ async function updateCnyRate() {
     const saved = readCnyRate();
     if (saved.sourceDate > window.XUNAN_RATE.sourceDate) window.XUNAN_RATE = saved;
     if (sourceDate >= window.XUNAN_RATE.sourceDate) {
-      window.XUNAN_RATE = {
-  value,
-  sourceDate,
-  eurValue: validCnyValue(eurValue) ? eurValue : null
-};
+      const raw = { value, sourceDate, eurValue: validCnyValue(eurValue) ? eurValue : null };
+      window.XUNAN_RATE = withYuanMarkup(raw);
       try {
-        localStorage.setItem(cnyStorageKey, JSON.stringify(window.XUNAN_RATE));
+        localStorage.setItem(cnyStorageKey, JSON.stringify(raw));
       } catch {
         // Keep the latest rate in memory when storage is unavailable.
       }
