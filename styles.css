@@ -2223,11 +2223,11 @@ header.topbar > .brand > .brand-logo { translate: 6px 0; }
 /* Keep the logo clear of navigation as it grows to the right. */
 @media (min-width: 1280px) {
   header.topbar > .brand { flex-basis: 307px; min-width: 307px; }
-  header.topbar > .brand > .brand-logo { translate: 14px 0; scale: 1.09; transform-origin: left center; }
+  header.topbar > .brand > .brand-logo { translate: 20px 0; scale: 1.09; transform-origin: left center; }
 }
 @media (min-width: 701px) and (max-width: 1279px) {
-  header.topbar > .brand > .brand-logo { translate: 10px 0; max-width: min(94%, 252px); }
+  header.topbar > .brand > .brand-logo { translate: 14px 0; max-width: min(94%, 252px); }
 }
 @media (max-width: 700px) {
-  body header.topbar > .brand > .brand-logo { translate: 3px 0; max-width: min(calc(100% - 6px), 179px); }
+  body header.topbar > .brand > .brand-logo { translate: 5px 0; max-width: min(calc(100% - 10px), 179px); }
 }
