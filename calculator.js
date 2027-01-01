@@ -49,11 +49,18 @@ function anniversary(date, years) {
 }
 
 function calculateDuty(carRub) {
-  if (!release.value || !release.validity.valid) {
-    return { message: '' };
+  if (!release.value) {
+    const catalogDate = car?.release;
+    const catalogHint = catalogDate && !/^\d{4}-\d{2}-\d{2}$/.test(catalogDate)
+      ? `В каталоге указано: ${catalogDate}. `
+      : '';
+    return { message: catalogHint + 'Укажите точную дату выпуска, чтобы рассчитать пошлину и итог.' };
+  }
+  if (!release.validity.valid) {
+    return { message: 'Укажите корректную дату выпуска не позже сегодняшней.' };
   }
 
-   const cc = Number(engine.value);
+  const cc = Number(engine.value);
   if (!Number.isInteger(cc) || cc <= 0) {
     return { message: 'Выберите объём двигателя.' };
   }
